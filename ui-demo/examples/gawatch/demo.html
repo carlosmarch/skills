@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GA Watch · marketing UI demos</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@800&display=swap">
+<link rel="stylesheet" href="../../assets/stage.css">
+<style>
+/* GA Watch tokens, from lifted/tokens.json (dark theme), pushed to marketing scale */
+:root {
+  --demo-font: "Inter", system-ui, sans-serif;
+  --demo-stage: #07061a;
+  --demo-glow-a: #7c4dff;
+  --demo-glow-b: #ff4fa3;
+  --demo-glow-c: #c040ff;
+  --demo-surface: #13111f;          /* --panel, one step lighter so cards lift off the night stage */
+  --demo-surface-2: #1b1829;        /* --panel-2 */
+  --demo-surface-inv: #f7f8f8;
+  --demo-ink: #f7f8f8;              /* --text */
+  --demo-ink-inv: #09080f;
+  --demo-mute: #8a8f98;             /* --muted */
+  --demo-line: #2a2640;             /* --border-strong */
+  --demo-skel: rgba(167, 139, 255, 0.14);
+  --demo-accent: #a78bff;           /* --accent-hi reads better on dark than --accent */
+  --demo-accent-soft: rgba(124, 77, 255, 0.22);
+  --demo-up: #38bdff;               /* GA Watch's "up" is blue, "down" amber: keep the product's meaning */
+  --demo-down: #ffb020;
+  --demo-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 30px 70px -20px rgba(0, 0, 0, 0.7);
+  --demo-shadow-top: 0 0 0 1px rgba(255, 255, 255, 0.09), 0 50px 100px -24px rgba(0, 0, 0, 0.85), 0 0 80px -20px rgba(124, 77, 255, 0.35);
+  --demo-fs: 19px;
+  --grad: linear-gradient(135deg, #7c4dff 0%, #c040ff 55%, #ff4fa3 100%);   /* --accent-grad */
+}
+/* the product's night sky: deep navy with the brand glow, as on the landing page */
+.stage-night {
+  background:
+    radial-gradient(60% 55% at 78% 0%, rgba(124, 77, 255, 0.55), transparent 70%),
+    radial-gradient(45% 50% at 0% 100%, rgba(255, 79, 163, 0.28), transparent 70%),
+    radial-gradient(80% 60% at 50% 120%, rgba(56, 189, 255, 0.10), transparent 70%),
+    #07061a;
+}
+.live { color: #38bdff; }
+.live .dot, .dot.live { background: #38bdff; color: #38bdff; }
+.brand { font-family: "Plus Jakarta Sans", var(--demo-font); font-weight: 800; letter-spacing: -0.02em; }
+.grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mascot { width: 1.5em; height: 1.5em; border-radius: 0.4em; background: radial-gradient(circle at 50% 35%, rgba(178,91,255,.35), rgba(255,255,255,.05)); padding: 0.12em; }
+.mascot.lg { width: 3em; height: 3em; border-radius: 0.8em; padding: 0.25em; }
+.side { background: #0c0b14; border-right: 1px solid #1d1a2b; padding: 26px 18px; display: grid; gap: 4px; align-content: start; font-size: 0.86em; }
+.side .row { padding: 0.5em 0.65em; color: #d7d9de; }
+.side .row.on { color: #fff; background: rgba(124, 77, 255, 0.28); }
+.side .n { margin-left: auto; font-size: 0.85em; color: #8a8f98; display: inline-flex; align-items: center; gap: 0.35em; }
+.side .n .dot { width: 0.42em; height: 0.42em; }
+.side h6 { margin: 18px 10px 6px; font-size: 0.7em; letter-spacing: 0.08em; color: #62666d; font-weight: 600; }
+.legend { display: flex; gap: 10px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 0.45em; padding: 0.4em 0.9em; border-radius: 999px; background: #1b1829; font-size: 0.9em; color: #d7d9de; }
+.legend i { width: 0.6em; height: 0.6em; border-radius: 0.15em; }
+.up-text { color: #38bdff; font-weight: 600; }
+svg.chart { display: block; width: 100%; height: 100%; overflow: visible; }
+.flag { width: 1.25em; height: 1.25em; border-radius: 50%; }
+</style>
+</head>
+<body>
+
+<!-- 1. Hero: every site on one screen. Window bleeds off right and bottom; the live card is the top layer. -->
+<section data-shot="gawatch-overview" class="s-hero stage-night">
+  <div class="layer window" style="--x:150px; --y:96px; --w:1180px; --h:720px; grid-template-columns:300px 1fr;">
+    <aside class="side" style="font-size:1em">
+      <div class="hstack" style="padding:0 8px 22px; font-size:1.15em"><img class="icon" src="lifted/logo.svg" alt=""><span class="brand">GA Watch</span></div>
+      <div class="row on">Sites</div>
+      <div class="row">Countries</div>
+      <h6>SITES 8</h6>
+      <div class="row"><img class="mascot" src="lifted/mascot-driftnote.svg" alt="">Driftnote<span class="n"><i class="dot live"></i>24</span></div>
+      <div class="row"><img class="mascot" src="lifted/mascot-tallyhop.svg" alt="">Tallyhop<span class="n"><i class="dot live"></i>11</span></div>
+      <div class="row"><img class="mascot" src="lifted/mascot-studio-ferrow.svg" alt="">Studio Ferrow<span class="n"><i class="dot live"></i>5</span></div>
+      <div class="row"><img class="mascot" src="lifted/mascot-boxtrail.svg" alt="">Boxtrail<span class="n"><i class="dot live"></i>3</span></div>
+      <div class="row"><img class="mascot" src="lifted/mascot-pennyfern.svg" alt="">Pennyfern<span class="n"><i class="dot live"></i>2</span></div>
+    </aside>
+    <main style="padding:48px 0 0 52px; background:#09080f; display:grid; grid-template-rows:auto auto 1fr; gap:30px;">
+      <div class="vstack" style="gap:6px">
+        <span class="label">Users, last 28 days</span>
+        <span class="value xl">22.6K</span>
+        <span><span class="up-text">▲ 4%</span> <span class="mute">vs a usual 28 days</span></span>
+      </div>
+      <div class="legend">
+        <span><i style="background:#a855f7"></i>Driftnote <b>9,129</b></span>
+        <span><i style="background:#ff4fa3"></i>Tallyhop <b>7,504</b></span>
+        <span><i style="background:#2dd4bf"></i>Studio Ferrow <b>2,135</b></span>
+      </div>
+      <div style="height:330px"><svg class="chart" id="stack" viewBox="0 0 820 330" preserveAspectRatio="none"></svg></div>
+    </main>
+  </div>
+  <div class="layer card top" style="--x:60px; --y:470px; --w:420px;" data-keep="live card">
+    <div class="spread"><span class="label">Live now</span><span class="small mute">8 of 8 sites</span></div>
+    <div class="hstack" style="margin:8px 0 18px"><i class="dot live ring" style="width:.55em;height:.55em"></i><span class="value">48</span></div>
+    <div class="avatars" style="font-size:1.15em">
+      <img class="mascot" src="lifted/mascot-driftnote.svg" alt=""><img class="mascot" src="lifted/mascot-tallyhop.svg" alt="">
+      <img class="mascot" src="lifted/mascot-studio-ferrow.svg" alt=""><img class="mascot" src="lifted/mascot-boxtrail.svg" alt="">
+      <img class="mascot" src="lifted/mascot-pennyfern.svg" alt=""><span class="small mute" style="box-shadow:none;margin-left:.6em;align-self:center">+3</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. One site, live: loose cards like widgets, one character tile. No window, no chrome. -->
+<section data-shot="gawatch-live" class="s-tile stage-night">
+  <div class="layer card" style="--x:60px; --y:110px; --w:400px; --h:400px;">
+    <div class="hstack"><img class="mascot" src="lifted/mascot-driftnote.svg" alt=""><span class="label">Driftnote</span></div>
+    <div class="hstack" style="margin-top:10px"><span class="value">15.4K</span><span class="badge" aria-label="up"><svg viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l4-4 2.5 2.5L13 5"/><path d="M9 5h4v4"/></svg></span></div>
+    <div class="small" style="margin-top:4px"><span class="up-text">+1,000</span> <span class="mute">vs the 28 days before</span></div>
+    <div style="height:170px; margin:26px -8px 0"><svg class="chart" id="line" viewBox="0 0 340 170" preserveAspectRatio="none"></svg></div>
+  </div>
+  <div class="layer card inv tight top" style="--x:420px; --y:96px; --w:330px;">
+    <div class="hstack"><i class="dot" style="background:#0a8ff0"></i><span class="value m">22 live now</span></div>
+    <div class="hstack" style="margin-top:14px">
+      <div class="avatars"><img class="flag" src="lifted/flag-us.svg" alt=""><img class="flag" src="lifted/flag-in.svg" alt=""><img class="flag" src="lifted/flag-de.svg" alt=""><img class="flag" src="lifted/flag-gb.svg" alt=""></div>
+      <span class="small" style="color:#6b6f76">+2 countries</span>
+    </div>
+  </div>
+  <div class="layer tile" style="--x:470px; --y:286px; --w:240px; --h:220px; background:radial-gradient(circle at 50% 40%, #3a2a7a, #15122a 75%); border-color:rgba(167,139,255,.45);">
+    <img src="lifted/mascot-driftnote.svg" alt="" style="width:62%;height:auto;object-fit:contain">
+  </div>
+</section>
+
+<!-- 3. What changed, and why: the insight card on top, the sites list behind it reduced to skeleton. -->
+<section data-shot="gawatch-changed" class="s-tile stage-night">
+  <div class="layer card fade-b" style="--x:110px; --y:60px; --w:620px; --h:520px;">
+    <div class="spread" style="margin-bottom:28px"><span class="title">All sites</span><span class="skel w20"></span></div>
+    <div class="skel-rows">
+      <div class="hstack"><img class="mascot" src="lifted/mascot-driftnote.svg" alt=""><span class="skel w30"></span><span style="margin-left:auto" class="skel w10"></span></div>
+      <div class="hstack"><img class="mascot" src="lifted/mascot-studio-ferrow.svg" alt=""><span class="skel w40"></span><span style="margin-left:auto" class="skel w10"></span></div>
+      <div class="hstack"><img class="mascot" src="lifted/mascot-boxtrail.svg" alt=""><span class="skel w20"></span><span style="margin-left:auto" class="skel w10"></span></div>
+      <div class="hstack"><img class="mascot" src="lifted/mascot-pennyfern.svg" alt=""><span class="skel w30"></span><span style="margin-left:auto" class="skel w10"></span></div>
+      <div class="hstack"><img class="mascot" src="lifted/mascot-kettlebook.svg" alt=""><span class="skel w20"></span><span style="margin-left:auto" class="skel w10"></span></div>
+    </div>
+  </div>
+  <div class="layer card top" style="--x:60px; --y:250px; --w:560px;" data-keep="insight">
+    <div class="hstack" style="gap:.8em">
+      <img class="mascot lg" src="lifted/mascot-tallyhop.svg" alt="">
+      <div class="vstack" style="gap:2px">
+        <span class="small label">What changed</span>
+        <span class="title">Tallyhop is up 22% this week</span>
+      </div>
+    </div>
+    <p style="margin:18px 0 22px; color:#b4b8bf">Mostly more visits from <b style="color:#fff">Hacker News</b>, a source it hadn't seen in 3 months.</p>
+    <div class="vstack small" style="gap:12px">
+      <div class="spread"><span style="width:7em">Referral</span><div class="bar" style="flex:1"><i style="--v:82%; background:var(--grad)"></i></div><span class="up-text" style="width:3.5em;text-align:right">+312</span></div>
+      <div class="spread"><span style="width:7em">Search</span><div class="bar" style="flex:1"><i style="--v:24%"></i></div><span class="mute" style="width:3.5em;text-align:right">+40</span></div>
+      <div class="spread"><span style="width:7em">Direct</span><div class="bar" style="flex:1"><i style="--v:9%"></i></div><span class="mute" style="width:3.5em;text-align:right">steady</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. Where they are: the real map (lifted, too intricate to rebuild), one country opened per site. -->
+<section data-shot="gawatch-countries" class="s-tile stage-night">
+  <div class="layer card" style="--x:40px; --y:110px; --w:720px; padding:30px 34px 34px;">
+    <div class="spread"><span class="title">Where they are</span><span class="small mute">Last 28 days · all sites</span></div>
+    <img src="lifted/worldmap.png" alt="" style="width:100%; margin-top:20px">
+  </div>
+  <div class="layer card top tight" style="--x:440px; --y:330px; --w:320px;" data-keep="country popover">
+    <div class="hstack"><img class="flag" src="lifted/flag-es.svg" alt="" style="width:1.6em;height:1.6em"><span class="title">Spain</span><span style="margin-left:auto" class="value m">7,097</span></div>
+    <div class="small mute" style="margin:4px 0 16px">33% of all users</div>
+    <div class="vstack small" style="gap:10px">
+      <div class="hstack"><img class="mascot" src="lifted/mascot-driftnote.svg" alt="">Driftnote<b style="margin-left:auto">4,120</b></div>
+      <div class="hstack"><img class="mascot" src="lifted/mascot-tallyhop.svg" alt="">Tallyhop<b style="margin-left:auto">2,018</b></div>
+      <div class="hstack"><img class="mascot" src="lifted/mascot-studio-ferrow.svg" alt="">Studio Ferrow<b style="margin-left:auto">959</b></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Jump anywhere: a zoomed corner of the ⌘K menu, bleeding off right and bottom. -->
+<section data-shot="gawatch-jump" class="s-wide stage-night">
+  <!-- the app behind, as a breadcrumb bar bleeding off the top right -->
+  <div class="layer window" style="--x:300px; --y:-40px; --w:1000px; --h:150px; opacity:.55; align-content:end; padding:0 40px 30px; font-size:1.3em;">
+    <div class="hstack mute"><span>Sites</span><span>›</span><img class="mascot" src="lifted/mascot-tallyhop.svg" alt=""><span style="color:#fff">Tallyhop</span><span>›</span><span>Today</span></div>
+  </div>
+  <div class="layer window edge top" style="--x:110px; --y:150px; --w:900px; --h:600px; grid-template-rows:auto 1fr; font-size:1.45em; box-shadow:var(--demo-shadow-top)">
+    <div class="hstack" style="padding:24px 32px; border-bottom:1px solid var(--demo-line); gap:.7em">
+      <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" stroke="#8a8f98" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+      <span>dri<span style="display:inline-block;width:2px;height:1.05em;background:#a78bff;vertical-align:-.15em;margin-left:2px"></span></span>
+      <span class="kbd" style="margin-left:auto">esc</span>
+    </div>
+    <div style="padding:20px 20px; display:grid; gap:6px; align-content:start">
+      <div class="mute" style="padding:0 14px 6px; letter-spacing:.08em; font-size:.55em; font-weight:600">SITES</div>
+      <div class="row on" style="color:#fff; background:rgba(124,77,255,.28)" data-keep="row"><img class="mascot" src="lifted/mascot-driftnote.svg" alt=""><div class="vstack" style="gap:0"><span>Driftnote</span><span class="mute" style="font-size:.6em">driftnote.app</span></div><span class="chip" style="margin-left:auto; font-size:.55em; background:rgba(56,189,255,.14); color:#38bdff"><i class="dot live"></i>24 live</span></div>
+      <div class="mute" style="padding:14px 14px 6px; letter-spacing:.08em; font-size:.55em; font-weight:600">SECTIONS</div>
+      <div class="row"><img class="mascot" src="lifted/mascot-driftnote.svg" alt="" style="opacity:.6"><span>Driftnote</span><span class="mute">›</span><span>Behaviour</span></div>
+      <div class="row"><img class="mascot" src="lifted/mascot-driftnote.svg" alt="" style="opacity:.6"><span>Driftnote</span><span class="mute">›</span><span>Product</span></div>
+    </div>
+  </div>
+  <div class="cursor" style="--x:520px; --y:340px;"></div>
+</section>
+
+<script>
+// Charts are drawn here from a few numbers, not lifted: a demo chart only has to say "up, and by how much".
+const smooth = (p) => p.reduce((d, [x, y], i) => {   // Catmull-Rom as cubic Béziers: no steps, no overshoot to speak of
+  if (!i) return `M${x},${y}`;
+  const p0 = p[i - 2] || p[i - 1], p1 = p[i - 1], p3 = p[i + 1] || p[i];
+  const c1 = [p1[0] + (x - p0[0]) / 6, p1[1] + (y - p0[1]) / 6], c2 = [x - (p3[0] - p1[0]) / 6, y - (p3[1] - p1[1]) / 6];
+  return d + ` C${c1} ${c2} ${x},${y}`;
+}, "");
+const ease = (n, from, to, wobble, seed) => Array.from({ length: n }, (_, i) => {
+  const t = i / (n - 1);
+  return from + (to - from) * (t * 0.8 + t * t * 0.2) + Math.sin(i * 1.7 + seed) * wobble;
+});
+// 1. stacked running totals, the overview chart's shape: four sites and the rest, top line in white
+{
+  const W = 820, H = 330, n = 10, svg = document.getElementById("stack");
+  const sites = [["#a855f7", 0.40], ["#ff4fa3", 0.33], ["#2dd4bf", 0.09], ["#fbbf24", 0.07], ["#8a8f98", 0.11]];
+  const total = ease(n, 0, 1, 0.008, 1).map((v, i) => i ? v : 0).map((v) => Math.max(0, v));
+  let base = Array(n).fill(0), out = "";
+  for (let g = 1; g < 7; g++) out += `<line x1="${(g / 7) * W}" x2="${(g / 7) * W}" y1="0" y2="${H}" stroke="#fff" stroke-opacity=".05"/>`;
+  for (let g = 1; g < 4; g++) out += `<line x1="0" x2="${W}" y1="${(g / 4) * H}" y2="${(g / 4) * H}" stroke="#fff" stroke-opacity=".05"/>`;
+  sites.forEach(([c, share], k) => {
+    const top = base.map((b, i) => b + total[i] * share * 1);
+    const P = (arr) => arr.map((v, i) => [(i / (n - 1)) * W, H - v * (H - 16)]);
+    const up = P(top), down = P(base).reverse();
+    out += `<path d="${smooth(up)} L${down.map((p) => p.join(",")).join(" L")} Z" fill="${c}" fill-opacity="0.32"/>`;
+    out += `<path d="${smooth(up)}" fill="none" stroke="${c}" stroke-width="2.6"/>`;
+    base = top;
+  });
+  const last = [(W), H - base[n - 1] * (H - 16)];
+  out += `<path d="${smooth(base.map((v, i) => [(i / (n - 1)) * W, H - v * (H - 16) - 1]))}" fill="none" stroke="#fff" stroke-width="3.2"/>`;
+  out += `<circle cx="${last[0]}" cy="${last[1]}" r="7" fill="#fff"/>`;
+  svg.innerHTML = out;
+}
+// 2. one site this period against the period before
+{
+  const W = 340, H = 170, n = 12, svg = document.getElementById("line");
+  const now = ease(n, 0.04, 0.92, 0.006, 2), before = ease(n, 0.04, 0.80, 0.004, 4);
+  const P = (a) => a.map((v, i) => [(i / (n - 1)) * W, H - v * H]);
+  svg.innerHTML = `
+    <defs><linearGradient id="lf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7c4dff" stop-opacity=".45"/><stop offset="1" stop-color="#7c4dff" stop-opacity="0"/></linearGradient></defs>
+    <path d="${smooth(P(now))} L${W},${H} L0,${H} Z" fill="url(#lf)"/>
+    <path d="${smooth(P(before))}" fill="none" stroke="#62666d" stroke-width="2.4" stroke-dasharray="1 6" stroke-linecap="round"/>
+    <path d="${smooth(P(now))}" fill="none" stroke="#a78bff" stroke-width="3.4"/>
+    <circle cx="${W}" cy="${H - now[n - 1] * H}" r="6.5" fill="#fff" stroke="#7c4dff" stroke-width="3"/>`;
+}
+</script>
+</body>
+</html>
