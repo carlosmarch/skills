@@ -1,0 +1,27 @@
+<!doctype html>
+<!-- A neutral, black-and-white demo app for trying device-frames without a project:
+     python3 -m http.server 5173 --directory examples/demo -->
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Demo</title><style>
+:root{--bg:#fff;--ink:#111;--fill:#ececec;--bar:#dcdcdc;--line:#f1f1f1}
+@media(prefers-color-scheme:dark){:root{--bg:#111;--ink:#f4f4f4;--fill:#232323;--bar:#333;--line:#1b1b1b}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font:15px/1.4 Inter,system-ui,sans-serif;color:var(--ink)}
+.top{display:flex;align-items:center;gap:12px;padding:62px 22px 14px}.logo{width:30px;height:30px;border-radius:9px;background:var(--ink)}
+.bar{height:10px;border-radius:5px;background:var(--bar)}.top .bar{width:96px;height:12px}.sp{flex:1}
+.ic{width:34px;height:34px;border-radius:50%;background:var(--fill)}
+.chips{display:flex;gap:8px;padding:6px 22px 14px}.chips i{height:32px;width:72px;border-radius:99px;background:var(--fill)}.chips i:first-child{background:var(--ink);width:64px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;padding:0 22px 120px}
+.row{display:flex;align-items:center;gap:14px;padding:14px;border-radius:18px;border:1px solid var(--line)}
+.th{width:52px;height:52px;border-radius:13px;background:var(--fill);flex:none}.tx{flex:1;display:grid;gap:9px}
+.hero{grid-column:1/-1;height:180px;border-radius:22px;background:var(--fill);display:flex;align-items:flex-end;padding:22px}
+.hero .bar{width:40%;height:14px;background:var(--bar)}
+.tab{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:space-around;align-items:center;padding:14px 40px 34px;background:var(--bg);border-top:1px solid var(--line)}
+.tab i{width:24px;height:24px;border-radius:7px;background:var(--fill)}.tab b{width:52px;height:52px;border-radius:50%;background:var(--ink);display:grid;place-items:center;color:var(--bg);font-size:26px;font-weight:400}
+@media(min-width:900px){.top{padding-top:28px}.tab{display:none}.grid{padding-bottom:30px}}
+</style></head><body>
+<div class="top"><div class="logo"></div><div class="bar"></div><div class="sp"></div><div class="ic"></div><div class="ic"></div></div>
+<div class="chips"><i></i><i></i><i></i></div>
+<div class="grid" id="app"><div class="hero"><div class="bar"></div></div></div>
+<div class="tab"><i></i><i></i><b>+</b><i></i><i></i></div>
+<script>const w=[[62,38],[48,30],[70,44],[54,26],[66,40],[44,32],[58,36],[50,28],[68,42],[46,34],[60,30],[52,38]];
+document.getElementById('app').insertAdjacentHTML('beforeend',w.map(([a,b])=>`<div class="row"><div class="th"></div><div class="tx"><div class="bar" style="width:${a}%"></div><div class="bar" style="width:${b}%;opacity:.6"></div></div></div>`).join(''))</script>
+</body></html>
