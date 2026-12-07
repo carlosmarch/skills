@@ -10,6 +10,8 @@ description: >-
 
 # Case film
 
+![Case film](cover.png)
+
 A 25–30 second film of the real product, made for the top of a case page. It plays muted on a loop, so it carries no sound and its first and last frames sit on the same background. The Welle hero (`/playground/welle`, `public/img/projects/welle/reel.mp4`) is the reference; its recording and cut are in `examples/`.
 
 The film is cut from screenshots of the running app, not from a screen recording. The page clock is slowed (24× by default), so a 3× screenshot loop yields smooth 1080p motion, with every animation, easing and sound-reactive detail exactly as the product draws it.
