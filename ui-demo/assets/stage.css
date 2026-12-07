@@ -1,0 +1,178 @@
+/* ui-demo stage kit: frames, surfaces and simplifications for marketing-ready UI shots.
+   Copy next to the demo page and set the --demo-* tokens from the product's own tokens (tokens.json).
+   A shot is a fixed-size [data-shot] frame; everything inside is absolutely placed layers. */
+
+:root {
+  --demo-font: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  /* stage (the canvas behind the UI) */
+  --demo-stage: #f3f3f7;
+  --demo-glow-a: #8b5cf6;
+  --demo-glow-b: #ec4899;
+  --demo-glow-c: #f59e0b;
+  /* surfaces and ink: the product's own, light or dark */
+  --demo-surface: #ffffff;
+  --demo-surface-2: #f6f6f9;
+  --demo-surface-inv: #111114;
+  --demo-ink: #16161d;
+  --demo-ink-inv: #ffffff;
+  --demo-mute: #6b6f7b;
+  --demo-line: rgba(16, 16, 32, 0.07);
+  --demo-skel: rgba(120, 128, 150, 0.22);
+  --demo-accent: #635bff;
+  --demo-accent-soft: rgba(99, 91, 255, 0.12);
+  --demo-up: #16a34a;
+  --demo-down: #ef4444;
+  /* shape and depth: rounder and softer than the product, it reads at thumbnail size */
+  --demo-radius: 28px;
+  --demo-radius-sm: 16px;
+  --demo-shadow: 0 1px 2px rgba(16, 16, 32, 0.05), 0 24px 60px -16px rgba(16, 16, 32, 0.22);
+  --demo-shadow-top: 0 2px 6px rgba(16, 16, 32, 0.08), 0 44px 90px -24px rgba(16, 16, 32, 0.4);
+  /* the UI scale: the product's 13–14px base reads as ~20px in a shot */
+  --demo-fs: 20px;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  font-family: var(--demo-font);
+  font-size: var(--demo-fs);
+  line-height: 1.35;
+  color: var(--demo-ink);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "tnum" 1;
+  background: #d9d9e0;            /* the review page only; never part of a shot */
+  padding: 48px;
+  display: grid;
+  gap: 48px;
+  justify-content: start;
+}
+
+/* ---- frames: CSS size × render dsf 2 = the exported pixels ---- */
+[data-shot] { position: relative; overflow: hidden; isolation: isolate; background: var(--demo-stage); }
+.s-hero   { width: 1200px; height: 750px; }   /* 2400×1500, 16:10 hero */
+.s-wide   { width: 1200px; height: 675px; }   /* 2400×1350, 16:9 */
+.s-tile   { width: 800px;  height: 600px; }   /* 1600×1200, 4:3 feature tile */
+.s-square { width: 720px;  height: 720px; }   /* 1440×1440, social */
+.s-tall   { width: 720px;  height: 900px; }   /* 1440×1800, 4:5 social */
+
+/* ---- stages ---- */
+.stage-plain { background: var(--demo-stage); }
+.stage-soft {
+  background:
+    radial-gradient(60% 70% at 85% 10%, color-mix(in srgb, var(--demo-glow-a) 22%, transparent), transparent 70%),
+    radial-gradient(50% 60% at 10% 100%, color-mix(in srgb, var(--demo-glow-b) 16%, transparent), transparent 70%),
+    var(--demo-stage);
+}
+.stage-mesh {
+  background:
+    radial-gradient(55% 75% at 0% 30%, var(--demo-glow-a), transparent 70%),
+    radial-gradient(60% 80% at 100% 0%, var(--demo-glow-c), transparent 70%),
+    radial-gradient(70% 90% at 70% 110%, var(--demo-glow-b), transparent 70%),
+    var(--demo-stage);
+}
+
+/* ---- layers: place with --x --y --w (and --h) in px; --r rotates (use sparingly, ≤ 3deg) ---- */
+.layer {
+  position: absolute;
+  left: var(--x, 0);
+  top: var(--y, 0);
+  width: var(--w, auto);
+  height: var(--h, auto);
+  transform: rotate(var(--r, 0deg));
+}
+
+/* ---- surfaces ---- */
+.card {
+  background: var(--demo-surface);
+  border-radius: var(--demo-radius);
+  box-shadow: var(--demo-shadow);
+  padding: 36px 40px;
+}
+.card.inv { background: var(--demo-surface-inv); color: var(--demo-ink-inv); }
+.card.top { box-shadow: var(--demo-shadow-top); }           /* the layer the feature lives on */
+.card.flat { box-shadow: none; }
+.card.tight { padding: 24px 28px; }
+.window {                                                     /* the app itself, simplified */
+  background: var(--demo-surface);
+  border-radius: var(--demo-radius);
+  box-shadow: var(--demo-shadow);
+  overflow: hidden;
+  display: grid;
+}
+.edge { border: 1px solid var(--demo-line); }
+.tile {                                                       /* media, avatar or character tile */
+  border-radius: var(--demo-radius);
+  overflow: hidden;
+  box-shadow: var(--demo-shadow);
+  border: 6px solid var(--demo-accent-soft);
+  display: grid;
+  place-items: center;
+}
+.tile > img { width: 100%; height: 100%; object-fit: cover; }
+
+/* ---- type ---- */
+.label { color: var(--demo-mute); font-weight: 500; }
+.value { font-size: 2.4em; font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.value.xl { font-size: 3.6em; }
+.value.m { font-size: 1.6em; }
+.title { font-size: 1.25em; font-weight: 600; letter-spacing: -0.015em; }
+.small { font-size: 0.8em; }
+.mute { color: var(--demo-mute); }
+.strong { font-weight: 600; }
+.hstack { display: flex; align-items: center; gap: 0.6em; }
+.vstack { display: grid; gap: 0.5em; align-content: start; }
+.spread { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+
+/* ---- simplification: skeleton lines stand in for anything that isn't the point ---- */
+.skel { display: block; height: 0.7em; border-radius: 999px; background: var(--demo-skel); }
+.skel.thin { height: 0.5em; }
+.skel.round { width: 1.6em; height: 1.6em; border-radius: 50%; }
+.skel.box { height: 3em; border-radius: var(--demo-radius-sm); }
+.skel.light { opacity: 0.55; }
+.w10 { width: 10%; } .w20 { width: 20%; } .w30 { width: 30%; } .w40 { width: 40%; }
+.w50 { width: 50%; } .w60 { width: 60%; } .w70 { width: 70%; } .w80 { width: 80%; } .w90 { width: 90%; }
+.skel-rows { display: grid; gap: 1.1em; }
+.skel-rows > .skel-row { display: grid; grid-template-columns: 30% 1fr; gap: 2.4em; align-items: center; }
+
+/* ---- small UI parts every product has ---- */
+.chip {
+  display: inline-flex; align-items: center; gap: 0.35em;
+  padding: 0.3em 0.75em; border-radius: 999px;
+  font-weight: 600; font-size: 0.85em;
+  background: var(--demo-accent-soft); color: var(--demo-accent);
+}
+.chip.up { background: color-mix(in srgb, var(--demo-up) 16%, transparent); color: var(--demo-up); }
+.chip.down { background: color-mix(in srgb, var(--demo-down) 16%, transparent); color: var(--demo-down); }
+.badge {                                                       /* round status badge, like the carbon arrows */
+  display: inline-grid; place-items: center; width: 1.6em; height: 1.6em; border-radius: 50%;
+  color: #fff; background: var(--demo-up);
+}
+.badge.down { background: var(--demo-down); }
+.badge svg { width: 62%; height: 62%; }
+.dot { display: inline-block; width: 0.5em; height: 0.5em; border-radius: 50%; background: var(--demo-accent); }
+.dot.ring { box-shadow: 0 0 0 0.3em color-mix(in srgb, currentColor 22%, transparent); }
+.row { display: flex; align-items: center; gap: 0.8em; padding: 0.55em 0.7em; border-radius: var(--demo-radius-sm); }
+.row.on { background: var(--demo-accent-soft); color: var(--demo-accent); }    /* the one highlighted state */
+.icon { width: 1.6em; height: 1.6em; border-radius: 0.4em; flex: none; object-fit: cover; }
+.icon.round { border-radius: 50%; }
+.icon.lg { width: 2.6em; height: 2.6em; border-radius: 0.7em; }
+.kbd {
+  display: inline-grid; place-items: center; min-width: 1.6em; height: 1.6em; padding: 0 0.4em;
+  border-radius: 0.35em; border: 1px solid var(--demo-line); font-size: 0.75em; color: var(--demo-mute);
+}
+.bar { height: 0.45em; border-radius: 999px; background: var(--demo-skel); overflow: hidden; }
+.bar > i { display: block; height: 100%; width: var(--v, 50%); border-radius: inherit; background: var(--demo-accent); }
+.avatars { display: flex; }
+.avatars > * { margin-left: -0.35em; box-shadow: 0 0 0 0.15em var(--demo-surface); border-radius: 50%; }
+.avatars > :first-child { margin-left: 0; }
+
+/* a pointer, for a shot that says "click here" */
+.cursor {
+  position: absolute; width: 34px; height: 34px; left: var(--x); top: var(--y);
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 3l14 7.5-6.2 1.6L10 18z' fill='%23111' stroke='%23fff' stroke-width='1.6' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat center / contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.25));
+}
+
+/* fade an edge into the stage instead of a hard crop */
+.fade-b { -webkit-mask-image: linear-gradient(to bottom, #000 60%, transparent); mask-image: linear-gradient(to bottom, #000 60%, transparent); }
+.fade-r { -webkit-mask-image: linear-gradient(to right, #000 60%, transparent); mask-image: linear-gradient(to right, #000 60%, transparent); }

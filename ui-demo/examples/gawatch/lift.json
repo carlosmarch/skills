@@ -1,0 +1,12 @@
+{
+  "url": "http://localhost:5173/",
+  "viewport": { "width": 1440, "height": 900 },
+  "colorScheme": "dark",
+  "steps": [
+    { "lift": { "name": "logo", "selector": "link[rel=icon][href$='.svg']", "as": "src" } },
+    { "click": "Try the demo", "wait": 3000 },
+    { "lift": { "name": "mascot", "selector": ".nav-site .critter", "all": "data-tip" } },
+    { "hash": "#/countries", "wait": 3500 },
+    { "lift": { "name": "worldmap", "selector": "svg.worldmap", "as": "png", "dsf": 3 } }
+  ]
+}

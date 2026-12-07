@@ -19,3 +19,9 @@ Makes a short, silent 16:9 product film from a live web app for a case study's h
 Screenshots the project at each device's own viewport and places the shots in vector device frames (iPhone, Duo, iPad, Watch, MacBook, Studio Display, browser) as images, videos or live mockups.
 
 ![Device frames](device-frames/cover.png)
+
+## [UI demo](ui-demo/)
+
+Makes marketing-ready UI demos: core features shown through a simplified, rebuilt version of the real interface, lifted from the running app and rendered as crisp 2× images.
+
+![UI demo](ui-demo/cover.webp)
