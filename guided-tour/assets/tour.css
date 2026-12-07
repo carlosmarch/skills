@@ -1,0 +1,24 @@
+/* Guided tour: a spotlight cut out of a dim veil, and a small card that says what's in it.
+   Map these to the project's tokens (they fall back to neutral values). */
+.tour{--tour-bg:var(--bg,#fff);--tour-ink:var(--ink,#1d1d1b);--tour-mute:var(--mute,#7c7a74);--tour-sunk:var(--sunk,#f2f1ed);--tour-dot:var(--line,#cfccc4);--tour-accent:var(--accent,#ef5a1f);
+  position:fixed;inset:0;z-index:1000;touch-action:none}
+.tour[hidden]{display:none}
+.tour-spot{box-sizing:border-box;position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax rgba(0,0,0,.52);pointer-events:none;
+  transition:left .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1),height .4s cubic-bezier(.2,.8,.2,1)}
+.tour-spot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 2px var(--tour-accent);opacity:.9}
+.tour-card{box-sizing:border-box;position:fixed;width:min(340px,calc(100vw - 32px));background:var(--tour-bg);color:var(--tour-ink);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.3);padding:18px 18px 14px;
+  transition:left .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1);outline:none;font:inherit}
+.tour-card h2{margin:0 0 6px;font-size:18px;font-weight:600;letter-spacing:-.01em}
+.tour-card p{margin:0;font-size:15px;line-height:1.45;color:var(--tour-mute)}
+.tour-card p b{font-weight:500;color:var(--tour-ink)}
+.tour-foot{display:flex;align-items:center;gap:8px;margin-top:16px}
+.tour-dots{flex:1;display:flex;gap:6px}
+.tour-dots i{width:6px;height:6px;border-radius:50%;background:var(--tour-dot);transition:background .2s,width .2s}
+.tour-dots i.on{background:var(--tour-accent);width:16px;border-radius:3px}
+.tour-btn{flex:none;height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--tour-sunk);color:var(--tour-ink);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
+.tour-btn.go{background:var(--tour-accent);color:#fff;font-weight:600}
+.tour-btn.skip{background:none;color:var(--tour-mute);padding:0 8px}
+.tour-btn.skip:hover{color:var(--tour-ink)}
+.tour-btn[hidden]{display:none}
+.tour-btn:focus-visible{outline:2px solid var(--tour-accent);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.tour-spot,.tour-card{transition:none}}

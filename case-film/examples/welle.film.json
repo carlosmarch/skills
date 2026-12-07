@@ -1,0 +1,329 @@
+{
+ "_note": "the cut of examples/welle.take.cjs. names, tag rects and offsets come from one run's sheets and text log: re-read them for a new take",
+ "takes": "raw",
+ "size": [
+  1920,
+  1080
+ ],
+ "fps": 30,
+ "style": {
+  "bg": "#161616",
+  "ink": "#ecebe6",
+  "mute": "#8d8b85",
+  "accent": "#ef5a1f",
+  "font": "fonts/InterTight-Medium.ttf",
+  "fontBold": "fonts/InterTight-SemiBold.ttf",
+  "logo": "welle-mark.png",
+  "wordmark": "Welle",
+  "logoHeight": 86
+ },
+ "shots": [
+  {
+   "kind": "iso",
+   "take": "welle",
+   "m": "load",
+   "o": 0.25,
+   "dur": 2.35,
+   "r": [
+    370,
+    334,
+    540,
+    62
+   ],
+   "s": 3.2,
+   "fe": 30,
+   "gain": 3.2,
+   "glow": 14,
+   "reveal": 0.9,
+   "in": 0.2,
+   "title": {
+    "text": "Welle",
+    "size": 46,
+    "at": 0.7,
+    "dur": 1.75,
+    "y": 395
+   }
+  },
+  {
+   "kind": "iso",
+   "take": "welle",
+   "m": "spin",
+   "o": 0.15,
+   "dur": 5.75,
+   "r": [
+    390,
+    9,
+    500,
+    500
+   ],
+   "s": 1.45,
+   "c": [
+    960,
+    400
+   ],
+   "shape": "circle",
+   "fe": 40,
+   "tr": "fade",
+   "tl": 0.5,
+   "names": [
+    [
+     0.58,
+     "Hit Fm",
+     300,
+     170
+    ],
+    [
+     1.34,
+     "Freedom Experience Radio",
+     980,
+     240
+    ],
+    [
+     1.65,
+     "Radio Baidoa 89.5 FM",
+     305,
+     400
+    ],
+    [
+     1.7,
+     "Antenna Web Mogadiscio",
+     975,
+     420
+    ],
+    [
+     2.25,
+     "Dhivehi FM",
+     300,
+     280
+    ],
+    [
+     2.3,
+     "Jothi FM",
+     980,
+     130
+    ],
+    [
+     2.48,
+     "Djati FM",
+     310,
+     470
+    ],
+    [
+     2.75,
+     "REDfm",
+     975,
+     330
+    ],
+    [
+     3.02,
+     "RRI Pro 1 Manado",
+     300,
+     110
+    ]
+   ],
+   "life": 1.25,
+   "layers": [
+    {
+     "r": [
+      150,
+      612,
+      980,
+      96
+     ],
+     "s": 1.45,
+     "c": [
+      960,
+      935
+     ],
+     "at": 4.35,
+     "len": 0.6
+    }
+   ]
+  },
+  {
+   "kind": "crop",
+   "take": "welle",
+   "m": "tags",
+   "o": 0.2,
+   "dur": 1.5,
+   "r": [
+    0,
+    0,
+    1280
+   ],
+   "tr": "push",
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "kind": "iso",
+   "take": "welle",
+   "m": "tag1",
+   "o": 0.3,
+   "dur": 1.0,
+   "r": [
+    469,
+    182,
+    260,
+    260
+   ],
+   "s": 3.2,
+   "shape": "circle",
+   "fe": 80
+  },
+  {
+   "kind": "iso",
+   "take": "welle",
+   "m": "tag2",
+   "o": 0.3,
+   "dur": 1.0,
+   "r": [
+    355,
+    43,
+    260,
+    260
+   ],
+   "s": 3.2,
+   "shape": "circle",
+   "fe": 80
+  },
+  {
+   "kind": "crop",
+   "take": "welle",
+   "m": "sheet",
+   "o": -0.1,
+   "dur": 1.25,
+   "r": [
+    0,
+    0,
+    1280
+   ],
+   "tr": "push",
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "kind": "iso",
+   "take": "welle",
+   "m": "type",
+   "o": -0.2,
+   "dur": 2.25,
+   "r": [
+    848,
+    12,
+    420,
+    278
+   ],
+   "s": 2.35,
+   "fe": 30
+  },
+  {
+   "kind": "iso",
+   "take": "welle",
+   "m": "tune",
+   "o": -0.7,
+   "dur": 0.85,
+   "r": [
+    848,
+    630,
+    420,
+    84
+   ],
+   "s": 3.0,
+   "fe": 40
+  },
+  {
+   "kind": "crop",
+   "take": "welle",
+   "m": "tune",
+   "o": 0.15,
+   "dur": 1.75,
+   "r": [
+    0,
+    0,
+    1280
+   ],
+   "tr": "push",
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "kind": "crop",
+   "take": "welle",
+   "m": "zoom2",
+   "o": -0.1,
+   "dur": 2.0,
+   "r": [
+    0,
+    0,
+    1280
+   ]
+  },
+  {
+   "kind": "iso",
+   "take": "welle",
+   "m": "slide",
+   "o": -0.1,
+   "dur": 2.25,
+   "r": [
+    150,
+    560,
+    980,
+    150
+   ],
+   "s": 1.9,
+   "fe": 50,
+   "tr": "fade",
+   "tl": 0.3
+  },
+  {
+   "kind": "iso",
+   "take": "welle",
+   "m": "like",
+   "o": -0.35,
+   "dur": 1.75,
+   "r": [
+    972,
+    457,
+    140,
+    140
+   ],
+   "s": 6.4,
+   "shape": "circle",
+   "fe": 110,
+   "erase": [
+    [
+     1073,
+     502,
+     50,
+     50
+    ]
+   ],
+   "tr": "push",
+   "dir": [
+    1,
+    0
+   ]
+  },
+  {
+   "kind": "caption",
+   "text": "World radio on one dial",
+   "dur": 1.5,
+   "tr": "fade",
+   "tl": 0.3
+  },
+  {
+   "kind": "logo",
+   "dur": 2.5,
+   "tr": "fade",
+   "tl": 0.3,
+   "out": 0.5
+  }
+ ]
+}
