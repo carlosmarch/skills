@@ -1,7 +1,7 @@
 // Example shot list for capture.cjs. Copy it next to the project, point `url` at the running app
 // and keep only the devices the deliverable needs.
 module.exports = {
-  url: 'http://localhost:5173',
+  url: 'http://localhost:5173',        // or try the demo app: python3 -m http.server 5173 --directory examples/demo
   colorScheme: 'light',
   storage: { 'tour.done': '1' },        // skip first-run tours, banners, consent dialogs
   waitFor: '#app',

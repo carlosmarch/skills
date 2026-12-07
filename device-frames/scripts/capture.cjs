@@ -54,7 +54,12 @@ const UA={phone:'iPhone 15 Pro',tablet:'iPad Pro 11'};
       await page.waitForTimeout(s.delay??CFG.delay??600);
       const broken=await page.evaluate(()=>[...document.images].filter(i=>i.complete&&i.naturalWidth===0&&i.getBoundingClientRect().width>0).map(i=>i.currentSrc||i.src));
       for(const u of broken)errors.push('broken image '+u);
-      const blank=await page.evaluate(()=>(document.body?.innerText||'').trim().length===0&&document.querySelectorAll('img,svg,canvas,video').length===0);
+      // blank = nothing visible painted: no text, media, or element with its own background or border
+      const blank=await page.evaluate(()=>{if((document.body?.innerText||'').trim())return false;
+        for(const el of document.body?document.body.querySelectorAll('*'):[]){const r=el.getBoundingClientRect();if(r.width<2||r.height<2)continue;
+          if(/^(IMG|SVG|CANVAS|VIDEO|IFRAME)$/i.test(el.tagName))return false;const c=getComputedStyle(el);if(c.visibility==='hidden'||+c.opacity===0)continue;
+          if(!/rgba\(.*,\s*0\)|transparent/.test(c.backgroundColor)||c.backgroundImage!=='none'||parseFloat(c.borderTopWidth)>0)return false}
+        return true});
       if(blank)errors.push('page looks empty');
     }catch(e){errors.push(e.message.split('\n')[0])}
     const file=path.join(OUT,`${s.name}.png`);

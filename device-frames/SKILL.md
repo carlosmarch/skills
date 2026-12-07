@@ -5,6 +5,8 @@ description: Screenshot the project and place it in device frames — phone, fol
 
 # Device frames
 
+![Device frames](cover.png)
+
 Screenshot the real project at each device's own viewport, then put the shots into vector device frames, drawn
 from measured hardware. The deliverable can be an image, a video or a live component.
 
@@ -27,7 +29,8 @@ before adding dependencies or changing unrelated project code.
   the project's main device (phone for a mobile-first app, laptop or browser for a desktop app), portrait,
   transparent PNG at 2× points. Ask only when a missing choice materially changes the result.
 - Use the supplied screenshot, recording, page or component. If nothing is supplied, **screenshot the project**
-  (below). Use a blank screen or a simple original placeholder only when there is no project to capture.
+  (below). Use a blank screen or a simple original placeholder only when there is no project to capture;
+  `examples/demo/` is a neutral black-and-white app for trying the scripts.
 - Build a live component, render an image or composite a video, as requested. Keep the device static unless
   animation is requested.
 

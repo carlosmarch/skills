@@ -2,8 +2,20 @@
 
 My Claude skills. Each folder is one skill with a `SKILL.md` at its root.
 
-| Skill | What it does |
-| --- | --- |
-| [guided-tour](guided-tour/) | Adds a first-visit guided tour (spotlight + coachmark card) to a web app, with a dependency-free `tour.js`/`tour.css`. |
-| [case-film](case-film/) | Makes a short, silent 16:9 product film from a live web app for a case study's hero media, delivering `reel.mp4` and a poster. |
-| [device-frames](device-frames/) | Screenshots the project at each device's viewport and places the shots in vector device frames (phones, Duo, iPad, Watch, MacBook, Studio Display, browser) as images, videos or live mockups. |
+## [Guided tour](guided-tour/)
+
+Adds a first-visit guided tour (spotlight + coachmark card) to a web app, with a dependency-free `tour.js`/`tour.css`.
+
+![Guided tour](guided-tour/cover.webp)
+
+## [Case film](case-film/)
+
+Makes a short, silent 16:9 product film from a live web app for a case study's hero media, delivering `reel.mp4` and a poster.
+
+![Case film](case-film/cover.png)
+
+## [Device frames](device-frames/)
+
+Screenshots the project at each device's own viewport and places the shots in vector device frames (iPhone, Duo, iPad, Watch, MacBook, Studio Display, browser) as images, videos or live mockups.
+
+![Device frames](device-frames/cover.png)
