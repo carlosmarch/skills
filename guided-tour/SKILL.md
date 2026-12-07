@@ -5,6 +5,8 @@ description: Add a first-visit guided tour (spotlight + coachmark card) to a web
 
 # Guided tour for first-time visits
 
+![Guided tour](cover.webp)
+
 A short, skippable walkthrough: the screen dims, a spotlight with an accent outline moves from control to control, and a small card explains each one. It runs once, after the app is ready, and can be replayed from Settings/Help.
 
 The reference implementation is in `assets/tour.js` and `assets/tour.css` (vanilla JS, no dependencies). Copy them into the project and adapt them. Don't add a tour library unless the project already uses one.
@@ -14,7 +16,7 @@ The reference implementation is in `assets/tour.js` and `assets/tour.css` (vanil
 1. **Learn the app first.** Read the README and main UI code. List the 4–7 controls a newcomer must understand to get value, in the order they'd use them. Skip anything self-explanatory. One idea per step, 1–2 sentences, with the key phrase in `<b>`.
 2. **Find "ready".** Locate the moment the UI is actually usable (data loaded, entrance animation finished). Start the tour after that, with a short delay (~1.5 s). Never start it during a loading screen.
 3. **Wire it in.**
-   - Add the markup (or let `tour.js` create it) and the CSS. Map the CSS variables to the project's tokens (`--tour-bg`, `--tour-ink`, `--tour-mute`, `--tour-accent`, …) so it matches light and dark themes.
+   - Add the markup (or let `tour.js` create it) and the CSS. It ships with neutral light/dark defaults; set the `--tour-*` variables on `.tour` (`--tour-accent`, `--tour-bg`, `--tour-ink`, `--tour-mute`, …) from the project's own tokens so it matches the brand and any manual theme switch.
    - Define the steps: `{ el: () => element, title, text, pad?, before?() }`. Targets are **functions** so they resolve at show time.
    - Call `tour.maybeStart()` at the ready point and `tour.start('settings')` from a **"Take the tour"** entry in Settings/Help.
    - Hook `onEvent` to the project's analytics if it has any (`tour_start` with source, `tour_step`, `tour_skip`, `tour_complete`).

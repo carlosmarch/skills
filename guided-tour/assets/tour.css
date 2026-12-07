@@ -1,9 +1,11 @@
 /* Guided tour: a spotlight cut out of a dim veil, and a small card that says what's in it.
-   Map these to the project's tokens (they fall back to neutral values). */
-.tour{--tour-bg:var(--bg,#fff);--tour-ink:var(--ink,#1d1d1b);--tour-mute:var(--mute,#7c7a74);--tour-sunk:var(--sunk,#f2f1ed);--tour-dot:var(--line,#cfccc4);--tour-accent:var(--accent,#ef5a1f);
+   Neutral defaults, light and dark. To match a project, override the variables, e.g.
+   .tour{--tour-accent:var(--brand);--tour-bg:var(--surface);--tour-ink:var(--text)} */
+.tour{--tour-bg:#fff;--tour-ink:#18181b;--tour-mute:#71717a;--tour-sunk:#f4f4f5;--tour-dot:#d4d4d8;--tour-accent:#18181b;--tour-on-accent:#fff;--tour-veil:rgba(0,0,0,.52);
   position:fixed;inset:0;z-index:1000;touch-action:none}
+@media(prefers-color-scheme:dark){.tour{--tour-bg:#1c1c1f;--tour-ink:#fafafa;--tour-mute:#a1a1aa;--tour-sunk:#2a2a2e;--tour-dot:#3f3f46;--tour-accent:#fafafa;--tour-on-accent:#18181b;--tour-veil:rgba(0,0,0,.62)}}
 .tour[hidden]{display:none}
-.tour-spot{box-sizing:border-box;position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax rgba(0,0,0,.52);pointer-events:none;
+.tour-spot{box-sizing:border-box;position:fixed;border-radius:16px;box-shadow:0 0 0 200vmax var(--tour-veil);pointer-events:none;
   transition:left .4s cubic-bezier(.2,.8,.2,1),top .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1),height .4s cubic-bezier(.2,.8,.2,1)}
 .tour-spot::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 2px var(--tour-accent);opacity:.9}
 .tour-card{box-sizing:border-box;position:fixed;width:min(340px,calc(100vw - 32px));background:var(--tour-bg);color:var(--tour-ink);border-radius:20px;box-shadow:0 18px 50px rgba(0,0,0,.3);padding:18px 18px 14px;
@@ -16,7 +18,7 @@
 .tour-dots i{width:6px;height:6px;border-radius:50%;background:var(--tour-dot);transition:background .2s,width .2s}
 .tour-dots i.on{background:var(--tour-accent);width:16px;border-radius:3px}
 .tour-btn{flex:none;height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--tour-sunk);color:var(--tour-ink);font-family:inherit;font-size:15px;font-weight:500;cursor:pointer}
-.tour-btn.go{background:var(--tour-accent);color:#fff;font-weight:600}
+.tour-btn.go{background:var(--tour-accent);color:var(--tour-on-accent);font-weight:600}
 .tour-btn.skip{background:none;color:var(--tour-mute);padding:0 8px}
 .tour-btn.skip:hover{color:var(--tour-ink)}
 .tour-btn[hidden]{display:none}
