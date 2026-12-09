@@ -1,5 +1,7 @@
 # skills
 
+![Product visuals: six Claude skills](cover.webp)
+
 My Claude skills. Each folder is one skill with a `SKILL.md` at its root.
 
 ## Install
