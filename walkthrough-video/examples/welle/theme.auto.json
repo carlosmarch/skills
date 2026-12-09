@@ -1,0 +1,27 @@
+{
+ "name": "Welle",
+ "colorScheme": "dark",
+ "bg": "#161616",
+ "bg2": "#1F1F1F",
+ "accent": "#EF5A1F",
+ "accent2": "#EE8D65",
+ "onAccent": "#FFFFFF",
+ "ink": "#ECEBE6",
+ "mute": "#A8A7A3",
+ "dim": "#767674",
+ "line": "rgba(236,235,230,0.12)",
+ "card": "rgba(236,235,230,0.06)",
+ "track": "rgba(236,235,230,0.08)",
+ "before": "#5A5A59",
+ "neutral": "#969693",
+ "font": "\"Inter Tight\", Helvetica, Arial, sans-serif, Inter, system-ui",
+ "fontUrl": "https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap",
+ "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzMiAzMiI+CiAgPHN0eWxlPi50e2ZpbGw6IzFkMWQxYn0udHtmaWxsOiNlY2ViZTZ9PC9zdHlsZT4KICA8cmVjdCBjbGFzcz0idCIgeD0iNC4wIiB5PSIxOSIgd2lkdGg9IjIiIGhlaWdodD0iNiIgcng9IjEiIG9wYWNpdHk9IjAuMzIiLz4KICA8cmVjdCBjbGFzcz0idCIgeD0iOS41IiB5PSIxOSIgd2lkdGg9IjIiIGhlaWdodD0iNiIgcng9IjEiIG9wYWNpdHk9IjAuNiIvPgogIDxyZWN0IGNsYXNzPSJ0IiB4PSIyMC41IiB5PSIxOSIgd2lkdGg9IjIiIGhlaWdodD0iNiIgcng9IjEiIG9wYWNpdHk9IjAuNiIvPgogIDxyZWN0IGNsYXNzPSJ0IiB4PSIyNi4wIiB5PSIxOSIgd2lkdGg9IjIiIGhlaWdodD0iNiIgcng9IjEiIG9wYWNpdHk9IjAuMzIiLz4KICA8cmVjdCB4PSIxNC4yNSIgeT0iNSIgd2lkdGg9IjMuNSIgaGVpZ2h0PSIyMSIgcng9IjEuNzUiIGZpbGw9IiNlZjVhMWYiLz4KPC9zdmc+Cg==",
+ "_detected": {
+  "accent": "--or",
+  "bg": "--bg (dark)",
+  "ink": "--ink (dark)",
+  "font": "\"Inter Tight\"",
+  "logo": "http://127.0.0.1:8123/favicon.svg"
+ }
+}

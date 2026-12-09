@@ -1,0 +1,27 @@
+{
+ "name": "Huecast",
+ "colorScheme": "dark",
+ "bg": "#1B1B1B",
+ "bg2": "#242424",
+ "accent": "#FFB400",
+ "accent2": "#FFCE59",
+ "onAccent": "#111111",
+ "ink": "#FFFFFF",
+ "mute": "#B6B6B6",
+ "dim": "#828282",
+ "line": "rgba(255,255,255,0.12)",
+ "card": "rgba(255,255,255,0.06)",
+ "track": "rgba(255,255,255,0.08)",
+ "before": "#646464",
+ "neutral": "#A4A4A4",
+ "font": "Montserrat, system-ui, sans-serif, Inter",
+ "fontUrl": "https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700&family=Inter:wght@400;500;600;700&display=swap",
+ "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj4KICA8ZGVmcz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0iZyIgeDE9IjEiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPgogICAgICA8c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiNGRkI0MDAiLz4KICAgICAgPHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjRUI1ODZGIi8+CiAgICA8L2xpbmVhckdyYWRpZW50PgogIDwvZGVmcz4KICA8cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgcng9IjExMiIgZmlsbD0idXJsKCNnKSIvPgogIDxyZWN0IHk9IjIzNiIgd2lkdGg9IjUxMiIgaGVpZ2h0PSIxMCIgZmlsbD0iI2ZmZiIgb3BhY2l0eT0iLjE4Ii8+CiAgPHJlY3QgeT0iMjcwIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjIyIiBmaWxsPSIjZmZmIiBvcGFjaXR5PSIuMTIiLz4KICA8Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNTYiIHI9Ijk2IiBmaWxsPSIjZmZmIi8+Cjwvc3ZnPgo=",
+ "_detected": {
+  "accent": "icon #FFB400",
+  "bg": "--bg",
+  "ink": "--ink-light",
+  "font": "Montserrat",
+  "logo": "http://127.0.0.1:8000/icons/icon.svg"
+ }
+}

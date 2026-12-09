@@ -1,0 +1,17 @@
+{
+  "name": "slate",
+  "bg": "#0F1217",
+  "bg2": "#171C25",
+  "accent": "#5B8DEF",
+  "accent2": "#93B4F5",
+  "onAccent": "#FFFFFF",
+  "ink": "#FFFFFF",
+  "mute": "#B6BEC9",
+  "dim": "#7E8896",
+  "line": "rgba(255,255,255,.12)",
+  "card": "rgba(255,255,255,.06)",
+  "track": "rgba(255,255,255,.08)",
+  "before": "#5D6876",
+  "neutral": "#A4AAB2",
+  "font": "Inter, system-ui, sans-serif"
+}

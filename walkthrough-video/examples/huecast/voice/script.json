@@ -1,0 +1,10 @@
+{
+ "title": "Huecast turns the weather into one sky you can read at a glance.",
+ "problem": "It's the 2016 idea, rebuilt: a twenty-four hour forecast, seven extremes to explore, and no API keys.",
+ "step1": "The colour is the forecast: temperature and time of day, blended. The circle is the sun or the moon.",
+ "step2": "Drag the timeline and the sky follows, hour by hour, into the evening.",
+ "step3": "Weather is drawn, not labelled. Snow in Oslo, a storm in Bangkok.",
+ "step4": "And it can live on your desktop: wallpaper mode keeps just the sky.",
+ "benefits": "One look, twenty-four hours, no keys.",
+ "close": "See the weather at huecast.app."
+}

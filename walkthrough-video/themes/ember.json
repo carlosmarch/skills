@@ -1,0 +1,17 @@
+{
+  "name": "ember",
+  "bg": "#230E18",
+  "bg2": "#2B1220",
+  "accent": "#EB5D36",
+  "accent2": "#E38268",
+  "onAccent": "#FFFFFF",
+  "ink": "#FFFFFF",
+  "mute": "#C9B8BF",
+  "dim": "#8F7682",
+  "line": "rgba(255,255,255,.12)",
+  "card": "rgba(255,255,255,.06)",
+  "track": "rgba(255,255,255,.08)",
+  "before": "#7C6B74",
+  "neutral": "#A6A3A4",
+  "font": "Inter, system-ui, sans-serif"
+}

@@ -1,0 +1,11 @@
+raw.mp4
+beats.json
+ffstart_ms
+ready
+ffstarted
+rec.log
+shots/
+.pwvideo/
+voice/*.wav
+voice/*.txt
+auth.json

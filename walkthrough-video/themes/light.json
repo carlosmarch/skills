@@ -1,0 +1,17 @@
+{
+  "name": "light",
+  "bg": "#FFFFFF",
+  "bg2": "#F3F4F6",
+  "accent": "#2F6BFF",
+  "accent2": "#6C95FF",
+  "onAccent": "#FFFFFF",
+  "ink": "#111418",
+  "mute": "#4A5260",
+  "dim": "#8A93A0",
+  "line": "rgba(0,0,0,.10)",
+  "card": "rgba(0,0,0,.035)",
+  "track": "rgba(0,0,0,.07)",
+  "before": "#B7BEC8",
+  "neutral": "#8A93A0",
+  "font": "Inter, system-ui, sans-serif"
+}
