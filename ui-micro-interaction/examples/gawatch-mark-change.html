@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>GA Watch — mark a change (micro-interaction)</title>
+<style>
+  :root{
+    --bg:#09080f; --panel-2:#181624; --active:rgba(255,255,255,.07); --hover:rgba(255,255,255,.04);
+    --border:#221f30; --border-strong:#312d44; --text:#f7f8f8; --text-2:#b4b8bf; --muted:#8a8f98; --faint:#62666d;
+    --accent-hi:#a78bff; --accent-2:#ff4fa3; --card:#17151f; --card-2:#24212f; --tint:262;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:100%;height:100%;overflow:hidden;background:#1a1030}
+  body{font-family:Inter,-apple-system,system-ui,sans-serif;font-feature-settings:"cv11","ss01","ss03";-webkit-font-smoothing:antialiased;color:var(--text);letter-spacing:-.005em}
+  #stage{position:absolute;left:0;top:0;width:1600px;height:900px;transform-origin:0 0;overflow:hidden;
+    background:
+      radial-gradient(1100px 700px at 20% 0%, rgba(167,139,255,.55), transparent 60%),
+      radial-gradient(900px 650px at 95% 100%, rgba(255,79,163,.45), transparent 60%),
+      linear-gradient(135deg,#3b1f9e 0%,#5b2fd6 45%,#9a3df0 100%);}
+  #camera{position:absolute;inset:0}
+  .window{position:absolute;left:306px;top:96px;width:988px;height:640px;border-radius:14px;background:var(--bg);
+    box-shadow:0 40px 90px rgba(12,4,40,.55),0 0 0 1px rgba(255,255,255,.12);overflow:hidden}
+  .content{width:760px;height:492.3px;transform:scale(1.3);transform-origin:0 0}
+  .titlebar{height:32px;display:flex;align-items:center;gap:6px;padding:0 12px;border-bottom:1px solid var(--border)}
+  .dot{width:9px;height:9px;border-radius:50%;background:#2a2638}
+  .titlebar .t{margin-left:8px;font-size:11px;font-weight:500;color:var(--muted)}
+  .body{padding:16px 22px;display:grid;gap:12px}
+  .head{display:flex;align-items:center;gap:10px}
+  .site-ico{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,#7c4dff,#c040ff 55%,#ff4fa3);display:grid;place-items:center;font-weight:700;font-size:13px}
+  .head h1{font-size:16px;font-weight:600;letter-spacing:-.02em;line-height:1.2}
+  .head p{font-size:11px;color:var(--muted)}
+  .segmented{display:inline-flex;gap:2px;padding:3px;border-radius:99px;background:var(--card)}
+  .segmented span{height:24px;padding:0 11px;border-radius:99px;font-size:11.5px;font-weight:500;color:var(--muted);display:flex;align-items:center}
+  .segmented span.on{background:var(--card-2);color:var(--text)}
+  .head .segmented{margin-left:auto}
+  .panel{border-radius:22px;background:var(--card);overflow:hidden}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;padding:14px 18px 4px}
+  .panel-head h2{font-size:14px;font-weight:600;letter-spacing:-.01em}
+  .panel-body{padding:8px 18px 14px}
+  .dc-readout{display:flex;align-items:center;gap:4px 16px;min-height:22px;margin-bottom:8px;font-size:11.5px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .dc-hour{color:var(--text);font-weight:500;min-width:96px}
+  .dc-val b{color:var(--text);font-weight:600;margin-left:2px}
+  .sw{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:6px}
+  .sw-today{background:hsl(var(--tint) 95% 68%)} .sw-base{background:var(--faint)}
+  .rmark{color:var(--text);display:none;align-items:center}
+  .flag-sw{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:var(--accent-2)}
+  .dc-plot{position:relative;height:170px;cursor:pointer;
+    background-image:linear-gradient(to right,color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--text) 7%,transparent) 1px,transparent 1px);
+    background-size:calc(100% / 8) 100%,100% 25%}
+  .dc-plot svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+  .trend-bar{fill:color-mix(in srgb,var(--accent-hi) 22%,transparent)}
+  .dc-today{fill:none;stroke:hsl(var(--tint) 95% 68%);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px hsl(var(--tint) 95% 60% / .55))}
+  .dc-guide{position:absolute;top:0;bottom:0;width:0;border-left:1px solid var(--muted);pointer-events:none}
+  .dc-dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:hsl(var(--tint) 95% 68%);box-shadow:0 0 0 4px var(--bg),0 0 12px hsl(var(--tint) 95% 60% / .8)}
+  .trend-picked{position:absolute;top:0;bottom:0;width:0;border-left:2px dashed var(--accent-2)}
+  .trend-marker{position:absolute;top:0;bottom:0;width:0;border-left:2px solid color-mix(in srgb,var(--accent-2) 70%,transparent)}
+  .trend-flag{position:absolute;top:-8px;left:-10px;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--accent-2);color:#fff;font-size:10px;font-weight:700;box-shadow:0 0 0 2px var(--card)}
+  .trend-flag.static{position:static;box-shadow:none;flex:none}
+  .dc-axis{display:flex;justify-content:space-between;margin-top:6px;font-size:11px;color:var(--faint);font-variant-numeric:tabular-nums}
+  .wrap{overflow:hidden}
+  .trend-add{display:grid;gap:8px;margin-top:12px;padding:12px;border-radius:12px;background:var(--hover)}
+  .trend-add-label{font-size:12px;color:var(--muted)} .trend-add-label b{color:var(--text);font-weight:600}
+  .trend-add-row{display:grid;grid-template-columns:1fr auto auto;gap:8px}
+  .input{height:28px;border-radius:5px;border:1px solid var(--border-strong);background:var(--bg);padding:0 9px;font-size:12px;display:flex;align-items:center;white-space:nowrap;overflow:hidden}
+  .input.focus{border-color:#7c4dff;box-shadow:0 0 0 3px rgba(124,77,255,.25)}
+  .ph{color:var(--faint)} .caret{display:inline-block;width:1px;height:14px;background:var(--text);margin-left:1px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;height:28px;padding:0 10px;font-size:12px;font-weight:500;border-radius:5px;border:1px solid var(--border-strong);background:var(--panel-2);color:var(--text)}
+  .btn-primary{background:var(--text);border-color:transparent;color:var(--bg)}
+  .trend-markers{list-style:none;display:grid;gap:2px;margin-top:10px}
+  .trend-markers li{display:flex;align-items:center;gap:10px;min-height:30px;padding:4px 8px;border-radius:8px;font-size:12px;color:var(--text-2)}
+  .trend-markers .num{min-width:84px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .panel.next .panel-head{padding-bottom:14px}
+  .caption{position:absolute;left:0;right:0;top:770px;text-align:center;color:rgba(255,255,255,.78);font-size:20px;font-weight:500;letter-spacing:-.01em}
+  .caption b{color:#fff;font-weight:600}
+  #cursor{position:absolute;left:0;top:0;width:30px;height:40px;pointer-events:none;filter:drop-shadow(0 3px 5px rgba(0,0,0,.35));transform-origin:3px 3px}
+  #ripple{position:absolute;left:0;top:0;width:56px;height:56px;margin:-28px 0 0 -28px;border-radius:50%;background:rgba(255,255,255,.35);opacity:0;pointer-events:none}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="camera">
+    <div class="window">
+      <div class="content">
+        <div class="titlebar"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="t">GA Watch</span></div>
+        <div class="body">
+          <div class="head">
+            <span class="site-ico">D</span>
+            <div><h1>Driftnote</h1><p>driftnote.app · Side projects</p></div>
+            <div class="segmented"><span>Overview</span><span class="on">Behaviour</span><span>Sources</span></div>
+          </div>
+          <section class="panel" id="panel">
+            <div class="panel-head"><h2>Visits over time</h2>
+              <div class="segmented"><span>7D</span><span class="on">30D</span><span>90D</span></div></div>
+            <div class="panel-body">
+              <p class="dc-readout">
+                <span class="dc-hour" id="rDate"></span>
+                <span class="dc-val"><span class="sw sw-today"></span>Visits <b id="rVal"></b></span>
+                <span class="dc-val"><span class="sw sw-base"></span>7-day average <b id="rAvg"></b></span>
+                <span class="rmark" id="rMark"><span class="flag-sw"></span>Launched new pricing page</span>
+              </p>
+              <div class="dc-plot" id="plot">
+                <svg id="svg" viewBox="0 0 640 200" preserveAspectRatio="none"></svg>
+                <span class="trend-marker" id="marker"><span class="trend-flag" id="flag">1</span></span>
+                <span class="trend-picked" id="picked"></span>
+                <span class="dc-guide" id="guide"></span>
+                <span class="dc-dot" id="dot"></span>
+              </div>
+              <div class="dc-axis" id="axis"></div>
+              <div class="wrap" id="formWrap">
+                <div class="trend-add" id="form">
+                  <label class="trend-add-label">Mark a change on <b id="fDate"></b></label>
+                  <div class="trend-add-row">
+                    <div class="input" id="input"><span id="typed"></span><span class="caret" id="caret"></span><span class="ph" id="ph">What changed? e.g. New pricing page</span></div>
+                    <span class="btn btn-primary" id="add">Add</span>
+                    <span class="btn">Cancel</span>
+                  </div>
+                </div>
+              </div>
+              <div class="wrap" id="listWrap">
+                <ol class="trend-markers"><li id="li"><span class="trend-flag static">1</span><span class="num" id="liDate"></span><span>Launched new pricing page</span></li></ol>
+              </div>
+            </div>
+          </section>
+          <section class="panel next"><div class="panel-head"><h2>From visit to action</h2><span style="font-size:11.5px;color:var(--muted)">Visits</span></div></section>
+        </div>
+      </div>
+    </div>
+    <div id="ripple"></div>
+    <svg id="cursor" viewBox="0 0 30 40"><path d="M3 3 L3 31 L10 24.5 L14.5 35 L19 33 L14.6 22.8 L24 22.8 Z" fill="#fff" stroke="#000" stroke-width="1.6" stroke-linejoin="round"/></svg>
+  </div>
+  <div class="caption"><b>Mark a change</b> · GA Watch</div>
+</div>
+<script>
+const $ = id => document.getElementById(id);
+const ease = t => t<.5 ? 4*t*t*t : 1-Math.pow(-2*t+2,3)/2;
+const easeOut = t => 1-Math.pow(1-t,3);
+const backOut = t => { const c=1.9; return 1+(c+1)*Math.pow(t-1,3)+c*Math.pow(t-1,2); };
+const lerp = (a,b,t) => a+(b-a)*t;
+const seg = (ms,s,d) => Math.min(1,Math.max(0,(ms-s)/d));
+const win = (ms,s,e,f=150) => seg(ms,s,f)*(1-seg(ms,e,f));
+
+// ---- data: 30 days ending Dec 9 (today, partial). Spike on Dec 1.
+const N=30, SPIKE=21, LABEL="Launched new pricing page";
+const start=new Date(Date.UTC(2026,10,10));
+const days=[...Array(N)].map((_,i)=>{
+  const d=new Date(start); d.setUTCDate(d.getUTCDate()+i);
+  const dow=d.getUTCDay(), wkend=dow===0||dow===6;
+  let v=(wkend?620:960)+i*6+Math.round(70*Math.sin(i*2.3)+40*Math.cos(i*1.7));
+  if(i===SPIKE) v=2140; if(i===SPIKE+1) v=1620; if(i===SPIKE+2) v=1310; if(i===SPIKE+3) v=1190;
+  if(i===N-1) v=412;
+  return {date:d, value:v};
+});
+const avg=days.map((_,i)=>{const s=days.slice(Math.max(0,i-6),i+1);return s.reduce((a,b)=>a+b.value,0)/s.length;});
+const fmt=n=>Math.round(n).toLocaleString('en-US');
+const longDate=d=>d.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
+const axisDate=d=>d.toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+const W=640,H=200,PAD_T=14,max=Math.max(...days.map(d=>d.value))*1.12;
+const xPct=i=>((i+.5)/N)*100, yPct=v=>((PAD_T+(1-v/max)*(H-PAD_T))/H)*100;
+const x=i=>xPct(i)/100*W, y=v=>yPct(v)/100*H, barW=(W/N)*.62;
+$('svg').innerHTML = days.map((d,k)=>`<rect class="trend-bar" x="${x(k)-barW/2}" y="${y(d.value)}" width="${barW}" height="${H-y(d.value)}"/>`).join('')
+  + `<path class="dc-today" vector-effect="non-scaling-stroke" d="${avg.map((v,i)=>`${i?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`).join('')}"/>`;
+const ticks=[0,Math.round((N-1)/3),Math.round(2*(N-1)/3),N-1];
+$('axis').innerHTML=ticks.map((t,k)=>`<span>${k===3?'Today':axisDate(days[t].date)}</span>`).join('');
+$('fDate').textContent=longDate(days[SPIKE].date); $('liDate').textContent=longDate(days[SPIKE].date);
+for (const id of ['marker','picked']) $(id).style.left=xPct(SPIKE)+'%';
+
+// ---- stage fit + measuring (camera identity at init)
+const stage=$('stage');
+function fit(){const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1600*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`;return s;}
+let S=fit();
+const rectOf=el=>{const r=el.getBoundingClientRect(),st=stage.getBoundingClientRect();return{x:(r.left-st.left)/S,y:(r.top-st.top)/S,w:r.width/S,h:r.height/S};};
+const hForm=$('formWrap').scrollHeight, hList=$('listWrap').scrollHeight;
+$('formWrap').style.height='0px'; $('listWrap').style.height='0px';
+$('typed').textContent=LABEL; const typedW=$('typed').getBoundingClientRect().width; $('typed').textContent='';
+const P=rectOf($('plot'));
+const dayX=i=>P.x+P.w*xPct(i)/100;
+// Add button measured with the form open
+$('formWrap').style.height=hForm+'px'; const A=rectOf($('add')); const I=rectOf($('input')); $('formWrap').style.height='0px';
+const focus={x:P.x+P.w*.6,y:P.y+P.h*.6};
+
+// ---- timeline
+const T0={x:1440,y:980};
+const path=[
+  {t:0,...T0},{t:300,...T0},
+  {t:1200,x:dayX(9),y:P.y+P.h*.62},
+  {t:2700,x:dayX(SPIKE)+1,y:P.y+P.h*.48},
+  {t:4800,x:dayX(SPIKE)+1,y:P.y+P.h*.48},
+  {t:5350,x:A.x+A.w*.55,y:A.y+A.h*.6},
+  {t:5950,x:A.x+A.w*.55,y:A.y+A.h*.6},
+  {t:7000,...T0},
+];
+function cursorAt(ms){
+  for(let i=0;i<path.length-1;i++){const a=path[i],b=path[i+1];
+    if(ms<=b.t){const k=ease(seg(ms,a.t,b.t-a.t));const d=Math.hypot(b.x-a.x,b.y-a.y);
+      const arc=Math.sin(k*Math.PI)*-Math.min(36,d*.08);
+      return{x:lerp(a.x,b.x,k),y:lerp(a.y,b.y,k)+arc};}}
+  return path.at(-1);
+}
+const CLICK_DAY=3000, TYPE_START=3250, TYPE_MS=1500, CLICK_ADD=5600, RESET=7700;
+const CLICKS=[CLICK_DAY,CLICK_ADD];
+window.DURATION=8600;
+
+window.seek=(ms)=>{
+  const c=cursorAt(ms);
+  let press=0,rip=null;
+  for(const t of CLICKS){press=Math.max(press,Math.sin(seg(ms,t,140)*Math.PI)); if(ms>=t&&ms<t+450) rip=seg(ms,t,450);}
+  $('cursor').style.transform=`translate(${c.x-3}px,${c.y-3}px) scale(${1-.12*press})`;
+  if(rip!==null){$('ripple').style.opacity=.8*(1-rip);$('ripple').style.transform=`translate(${c.x}px,${c.y}px) scale(${.3+.9*easeOut(rip)})`;}else $('ripple').style.opacity=0;
+
+  // states, as the real component derives them
+  const inPlot = c.x>=P.x && c.x<=P.x+P.w && c.y>=P.y && c.y<=P.y+P.h;
+  const hover = inPlot ? Math.max(0,Math.min(N-1,Math.floor((c.x-P.x)/P.w*N))) : null;
+  const picked = (ms>=CLICK_DAY+60 && ms<CLICK_ADD+60) ? SPIKE : null;
+  const added = ms>=CLICK_ADD+60 && ms<RESET+300;
+  const i = hover ?? picked ?? (N-1);
+  $('rDate').innerHTML = longDate(days[i].date) + (i===N-1&&hover===null&&picked===null?'<span style="color:var(--muted)"> today so far</span>':'');
+  $('rVal').textContent=fmt(days[i].value); $('rAvg').textContent=fmt(avg[i]);
+  $('rMark').style.display = (added && i===SPIKE) ? 'inline-flex':'none';
+  $('guide').style.display = hover!==null?'block':'none'; $('guide').style.left=xPct(i)+'%';
+  $('dot').style.left=xPct(i)+'%'; $('dot').style.top=yPct(avg[i])+'%';
+  $('picked').style.display = picked!==null?'block':'none';
+
+  // form open/close
+  const fOpen = ease(seg(ms,CLICK_DAY+60,260))*(1-ease(seg(ms,CLICK_ADD+60,240)));
+  $('formWrap').style.height=(hForm*fOpen)+'px'; $('form').style.opacity=fOpen;
+  const nChars = Math.round(LABEL.length*seg(ms,TYPE_START,TYPE_MS));
+  $('typed').textContent=LABEL.slice(0,nChars);
+  $('ph').style.display = nChars?'none':'inline';
+  $('input').classList.toggle('focus', picked!==null);
+  const typing = ms>=TYPE_START && ms<TYPE_START+TYPE_MS;
+  $('caret').style.opacity = picked!==null && (typing || Math.floor(ms/530)%2===0) ? 1 : 0;
+  $('add').style.opacity = nChars ? (win(ms,5350,5950,120)>0 ? 1-.12*win(ms,5350,5950,120) : 1) : .45;
+
+  // marker + list
+  const m = added ? 1 : 0;
+  const mIn = seg(ms,CLICK_ADD+80,420), mOut = ease(seg(ms,RESET,450));
+  $('marker').style.display = m?'block':'none';
+  $('marker').style.opacity = 1-mOut;
+  $('marker').style.clipPath = `inset(-24px -24px ${100-100*easeOut(mIn)}% -24px)`;
+  $('flag').style.transform = `scale(${m?backOut(seg(ms,CLICK_ADD+80,380))*(1-mOut):0})`;
+  const lOpen = ease(seg(ms,CLICK_ADD+120,300))*(1-mOut);
+  $('listWrap').style.height=(hList*lOpen)+'px'; $('li').style.opacity=lOpen;
+  $('li').style.transform=`translateY(${6*(1-lOpen)}px)`;
+
+  // camera push-in on the chart
+  const z=ease(seg(ms,2300,1000))*(1-ease(seg(ms,6000,1200)));
+  $('camera').style.transformOrigin=`${focus.x}px ${focus.y}px`;
+  $('camera').style.transform=`scale(${1+.06*z})`;
+};
+seek(0);
+if(!location.search.includes('render')){
+  addEventListener('resize',()=>{S=fit();});
+  const t0=performance.now();
+  const loop=()=>{seek((performance.now()-t0)%DURATION);requestAnimationFrame(loop);};
+  requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
