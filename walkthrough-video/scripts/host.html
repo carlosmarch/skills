@@ -1,0 +1,173 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>Walkthrough</title>
+<style>
+/* Theme: these defaults are overridden by the theme JSON that lib.cjs passes in (see themes/ and STYLE.md §2). */
+:root{--bg:#0F1217;--bg2:#171C25;--accent:#5B8DEF;--accent2:#93B4F5;--on-accent:#fff;--ink:#fff;--mute:#B6BEC9;--dim:#7E8896;--line:rgba(255,255,255,.12);--card:rgba(255,255,255,.06);--track:rgba(255,255,255,.08);--before:#5D6876;--neutral:#A4AAB2;--app:#fff;--font:Inter,system-ui,sans-serif;--halo:color-mix(in srgb,var(--accent) 18%,transparent)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:var(--bg);font-family:var(--font);color:var(--ink);-webkit-font-smoothing:antialiased}
+#panel{position:absolute;left:0;top:0;width:480px;height:1080px;padding:56px 44px;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--bg) 0%,var(--bg2) 100%);border-right:1px solid var(--line)}
+#app{position:absolute;left:480px;top:0;width:1440px;height:1080px;border:0;background:var(--app)}
+.flow{display:inline-flex;align-items:center;gap:10px;font-size:15px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+.flow .dot{width:10px;height:10px;border-radius:50%;background:var(--accent)}
+.steps{display:flex;gap:6px;margin-top:18px}
+.steps i{display:block;height:4px;flex:1;border-radius:2px;background:var(--line);transition:background .4s}
+.steps i.on{background:var(--accent)}
+#content{margin-top:44px;transition:opacity .25s,transform .25s}
+#content.out{opacity:0;transform:translateY(12px)}
+.kick{font-size:16px;color:var(--mute);font-weight:500;margin-bottom:14px}
+h2{font-size:38px;line-height:1.15;font-weight:700;letter-spacing:-.01em}
+.body{margin-top:18px;font-size:19px;line-height:1.5;color:var(--mute)}
+.body b{color:var(--ink);font-weight:600}
+.card{margin-top:34px;padding:26px 26px 22px;border-radius:16px;background:var(--card);border:1px solid var(--line)}
+.big{font-size:68px;font-weight:700;color:var(--accent);line-height:1;letter-spacing:-.02em}
+.big small{font-size:28px;color:var(--accent2);font-weight:600;margin-left:6px}
+.lbl{margin-top:10px;font-size:18px;line-height:1.4;color:var(--ink)}
+.src{margin-top:14px;font-size:13px;color:var(--dim);letter-spacing:.02em}
+.cmp{margin-top:6px}
+.cmp .row{margin-top:16px}
+.cmp .t{display:flex;justify-content:space-between;font-size:15px;color:var(--mute);margin-bottom:7px}
+.cmp .t b{color:var(--ink);font-size:18px}
+.cmp .bar{height:14px;border-radius:7px;background:var(--track);overflow:hidden}
+.cmp .fill{height:100%;width:0;border-radius:7px;transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.cmp .a .fill{background:var(--before)}.cmp .b .fill{background:var(--accent)}
+.quote{font-size:26px;line-height:1.35;color:var(--ink);font-weight:500}
+.note{margin-top:16px;font-size:15px;line-height:1.45;color:var(--mute)}
+#foot{margin-top:auto;font-size:13px;color:var(--dim)}
+/* cursor + highlight */
+#cursor{position:absolute;left:0;top:0;width:28px;height:28px;z-index:50;pointer-events:none;transition:transform .45s cubic-bezier(.3,.6,.2,1);filter:drop-shadow(0 2px 3px rgba(0,0,0,.35))}
+#cursor.fast{transition:transform .25s cubic-bezier(.3,.6,.2,1)}
+.ripple{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;border:3px solid var(--accent);z-index:49;pointer-events:none;animation:rip .45s ease-out forwards}
+@keyframes rip{from{transform:scale(.3);opacity:1}to{transform:scale(1.4);opacity:0}}
+#hl{position:absolute;z-index:40;pointer-events:none;border:3px solid var(--accent);border-radius:10px;box-shadow:0 0 0 6px var(--halo);opacity:0;transition:all .3s ease}
+/* slides */
+#slide{position:absolute;inset:0;z-index:60;background:var(--bg);opacity:0;pointer-events:none;transition:opacity .35s;display:flex;align-items:center;justify-content:center}
+#slide.on{opacity:1}
+.sl{width:1560px}
+.sl .k{font-size:22px;color:var(--accent);font-weight:600;letter-spacing:.1em;text-transform:uppercase}
+.sl h1{font-size:84px;line-height:1.05;font-weight:700;letter-spacing:-.02em;margin-top:22px}
+.sl h1 em{font-style:normal;color:var(--accent)}
+.sl .sub{font-size:32px;color:var(--mute);margin-top:28px;line-height:1.4;max-width:1300px}
+.sl h3{font-size:56px;font-weight:700;letter-spacing:-.015em;margin-top:16px;line-height:1.1}
+.grid{display:grid;gap:28px;margin-top:56px}
+.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:repeat(2,1fr)}
+.tile{padding:34px 34px 30px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+.tile .n{font-size:76px;font-weight:700;color:var(--accent);line-height:1;letter-spacing:-.02em}
+.tile .n.w{color:var(--ink)}
+.tile .d{font-size:23px;margin-top:16px;line-height:1.4;color:var(--ink)}
+.tile .s{font-size:16px;margin-top:14px;color:var(--dim)}
+.rows{margin-top:46px;border-top:1px solid var(--line)}
+.rows .r{display:grid;grid-template-columns:1.6fr 1fr 1fr .7fr;align-items:center;padding:22px 4px;border-bottom:1px solid var(--line);font-size:26px}
+.rows .r.h{font-size:16px;color:var(--dim);text-transform:uppercase;letter-spacing:.08em;padding:14px 4px}
+.rows .now{color:var(--mute)} .rows .exp{color:var(--accent);font-weight:700} .rows .src{font-size:16px;margin:0}
+.fine{margin-top:28px;font-size:18px;color:var(--dim)}
+.slide-in>*{opacity:0;transform:translateY(14px);animation:up .45s forwards}
+.slide-in .grid>*,.slide-in .rows>*{opacity:0;transform:translateY(18px);animation:up .4s forwards}
+@keyframes up{to{opacity:1;transform:none}}
+.flowtag{display:inline-block;padding:10px 20px;border-radius:999px;background:var(--accent);color:var(--on-accent);font-size:22px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.vbar{margin-top:56px}
+.vbar .row{display:grid;grid-template-columns:330px 1fr 190px;align-items:center;gap:26px;margin-top:26px;font-size:26px}
+.vbar .bar{height:44px;border-radius:10px;background:var(--track);overflow:hidden}
+.vbar .fill{height:100%;width:0;border-radius:10px;transition:width .9s cubic-bezier(.2,.7,.2,1)}
+.vbar .v{font-size:34px;font-weight:700}
+/* bar colours for slides: <div class="fill before">, <div class="fill after">, <div class="fill neutral"> */
+.fill.before{background:var(--before)}.fill.after{background:var(--accent)}.fill.neutral{background:var(--neutral)}
+/* brand mark on slides: theme.logo + theme.name */
+#brand{position:absolute;left:180px;top:64px;height:var(--logo-h,40px);z-index:61;display:flex;align-items:center;gap:14px;opacity:0;transition:opacity .35s;pointer-events:none}
+#slide.on~#brand.has{opacity:1}
+#brand img{height:100%;width:auto;display:none}#brand img[src]{display:block}
+#brand img.tile{background:var(--ink);padding:12%;border-radius:22%}
+#brand span{font-size:calc(var(--logo-h,40px) * .62);font-weight:600;letter-spacing:-.01em;color:var(--ink)}
+/* captions: in the panel during app scenes (never over the app), bottom centre on slides */
+#cap{position:absolute;z-index:70;pointer-events:none;opacity:0;transition:opacity .2s;font-weight:500;color:var(--ink);background:color-mix(in srgb,var(--bg) 88%,transparent);border:1px solid var(--line);text-wrap:balance}
+#cap.on{opacity:1}
+#cap.panel{left:44px;width:392px;bottom:96px;font-size:21px;line-height:1.4;padding:14px 18px;border-radius:12px}
+#cap.slide{left:50%;transform:translateX(-50%);bottom:64px;max-width:1300px;font-size:30px;line-height:1.35;padding:14px 26px;border-radius:14px;text-align:center}
+</style></head>
+<body>
+<div id="panel">
+  <div class="flow" id="flow"><span class="dot"></span><span id="flowtxt"></span></div>
+  <div class="steps" id="steps"></div>
+  <div id="content"></div>
+  <div id="foot"></div>
+</div>
+<iframe id="app" name="app"></iframe>
+<div id="hl"></div>
+<svg id="cursor" viewBox="0 0 28 28"><path d="M5 3 L5 23 L10.5 18 L14 26 L17.5 24.5 L14 17 L21.5 17 Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>
+<div id="slide"></div>
+<div id="brand"><img alt=""><span></span></div>
+<div id="cap"></div>
+<script>
+const $ = (id) => document.getElementById(id)
+// ?app=<url>&title=<text>&foot=<text>&theme=<json> (set by lib.cjs)
+const params = new URLSearchParams(location.search)
+// Theme: every key becomes a CSS variable (onAccent -> --on-accent). fontUrl loads a web font, logo shows on slides.
+const theme = JSON.parse(params.get('theme') || '{}')
+for (const [k, v] of Object.entries(theme)) {
+  if (['name', 'extends', 'fontUrl', 'logo', 'logoHeight', 'logoTile', 'logoRadius', 'colorScheme'].includes(k) || typeof v !== 'string' || k.startsWith('_')) continue
+  document.documentElement.style.setProperty('--' + k.replace(/[A-Z]/g, (c) => '-' + c.toLowerCase()), v)
+}
+if (theme.fontUrl) { const l = document.createElement('link'); l.rel = 'stylesheet'; l.href = theme.fontUrl; document.head.appendChild(l) }
+if (theme.colorScheme) document.documentElement.style.colorScheme = theme.colorScheme
+if (theme.logo || theme.name) {
+  const im = document.querySelector('#brand img'); if (theme.logo) im.src = theme.logo
+  if (theme.logoTile) im.classList.add('tile'); if (theme.logoRadius) im.style.borderRadius = theme.logoRadius * 100 + '%'
+  // a logo that already contains the name (wide image) is shown alone
+  im.onload = () => { if (im.naturalWidth > im.naturalHeight * 2.2) document.querySelector('#brand span').textContent = '' }
+  document.querySelector('#brand span').textContent = theme.wordmark === false ? '' : (theme.name || '')
+  $('brand').classList.add('has'); if (theme.logoHeight) document.documentElement.style.setProperty('--logo-h', theme.logoHeight + 'px')
+}
+$('app').src = params.get('app') || 'about:blank'
+document.title = params.get('title') || 'Walkthrough'
+$('foot').textContent = params.get('foot') || ''
+window.setFlow = (txt, n) => { $('flowtxt').textContent = txt; $('steps').innerHTML = Array.from({length:n},()=>'<i></i>').join('') }
+window.setStep = (i) => [...$('steps').children].forEach((el, k) => el.classList.toggle('on', k < i))
+function cardHtml(c) {
+  if (!c) return ''
+  let h = '<div class="card">'
+  if (c.big) h += `<div class="big">${c.big}${c.small ? `<small>${c.small}</small>` : ''}</div>`
+  if (c.quote) h += `<div class="quote">“${c.quote}”</div>`
+  if (c.label) h += `<div class="lbl">${c.label}</div>`
+  if (c.cmp) {
+    const max = Math.max(...c.cmp.map((r) => r.v))
+    h += '<div class="cmp">' + c.cmp.map((r, i) => `<div class="row ${i ? 'b' : 'a'}"><div class="t"><span>${r.t}</span><b>${r.show ?? r.v}</b></div><div class="bar"><div class="fill" data-w="${(r.v / max) * 100}"></div></div></div>`).join('') + '</div>'
+  }
+  if (c.note) h += `<div class="note">${c.note}</div>`
+  if (c.src) h += `<div class="src">${c.src}</div>`
+  return h + '</div>'
+}
+window.setPanel = (p) => new Promise((res) => {
+  const el = $('content')
+  el.classList.add('out')
+  setTimeout(() => {
+    el.innerHTML = `<div class="kick">${p.kick || ''}</div><h2>${p.title}</h2>${p.body ? `<div class="body">${p.body}</div>` : ''}${(p.cards || []).map(cardHtml).join('')}`
+    el.classList.remove('out')
+    setTimeout(() => el.querySelectorAll('.fill').forEach((f) => f.style.width = f.dataset.w + '%'), 150)
+    res()
+  }, 250)
+})
+let cx = 1300, cy = 700
+window.cursorTo = (x, y, fast) => { const c = $('cursor'); c.classList.toggle('fast', !!fast); cx = x; cy = y; c.style.transform = `translate(${x - 5}px,${y - 3}px)` }
+window.ripple = () => { const r = document.createElement('div'); r.className = 'ripple'; r.style.left = cx + 'px'; r.style.top = cy + 'px'; document.body.appendChild(r); setTimeout(() => r.remove(), 700) }
+window.hl = (b) => { const h = $('hl'); if (!b) { h.style.opacity = 0; return } const pad = 8; Object.assign(h.style, { left: b.x - pad + 'px', top: b.y - pad + 'px', width: b.width + pad * 2 + 'px', height: b.height + pad * 2 + 'px', opacity: 1 }) }
+window.showSlide = (html) => { const s = $('slide'); s.innerHTML = `<div class="sl slide-in">${html}</div>`;
+  let d = 0; s.querySelectorAll('.slide-in>*').forEach((e) => { e.style.animationDelay = (d += .08) + 's' })
+  s.querySelectorAll('.grid>*,.rows>*').forEach((e, i) => { e.style.animationDelay = (0.25 + i * 0.1) + 's' })
+  s.classList.add('on'); setTimeout(() => s.querySelectorAll('.vbar .fill').forEach((f, i) => setTimeout(() => f.style.width = f.dataset.w + '%', i * 250)), 400) }
+window.hideSlide = () => $('slide').classList.remove('on')
+// Captions: split a narration line into short chunks, timed by length over its duration
+let capTok = 0
+window.caption = (text, ms) => {
+  const tok = ++capTok, el = $('cap')
+  if (!text) { el.classList.remove('on'); return }
+  const parts = text.match(/[^.!?;:]+[.!?;:]*\s*/g).map((t) => t.trim()).filter(Boolean)
+  const chunks = []; for (const p of parts) { if (chunks.length && (chunks[chunks.length - 1] + ' ' + p).length <= 70) chunks[chunks.length - 1] += ' ' + p; else chunks.push(p) }
+  const total = chunks.reduce((s, c) => s + c.length, 0); let t = 0
+  chunks.forEach((c) => { setTimeout(() => { if (tok !== capTok) return
+    el.className = $('slide').classList.contains('on') ? 'slide on' : 'panel on'; el.textContent = c }, t); t += ms * c.length / total })
+  setTimeout(() => { if (tok === capTok) el.classList.remove('on') }, ms)
+}
+// keep the caption with the layer it belongs to when a slide opens or closes mid-line
+new MutationObserver(() => { const el = $('cap'); if (el.classList.contains('on')) el.className = $('slide').classList.contains('on') ? 'slide on' : 'panel on' }).observe($('slide'), { attributes: true, attributeFilter: ['class'] })
+window.cursorTo(1300, 700)
+</script>
+</body></html>

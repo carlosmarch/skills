@@ -25,3 +25,9 @@ Screenshots the project at each device's own viewport and places the shots in ve
 Makes marketing-ready UI demos: core features shown through a simplified, rebuilt version of the real interface, lifted from the running app and rendered as crisp 2× images.
 
 ![UI demo](ui-demo/cover.webp)
+
+## [Walkthrough video](walkthrough-video/)
+
+Makes a short narrated product video (about a minute, 1080p) for stakeholders: the problem with sourced figures, each UI change in the live app next to the figure that justifies it, and the outcome. Branded from the app itself, voiced offline with Kokoro, captioned when no voice can run.
+
+![Walkthrough video](walkthrough-video/cover.webp)
