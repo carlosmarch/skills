@@ -1,5 +1,7 @@
 # skills
 
+![Product visuals: six Claude skills](cover.webp)
+
 My Claude skills. Each folder is one skill with a `SKILL.md` at its root.
 
 ## Install
@@ -16,7 +18,7 @@ Or just one:
 npx skills add carlosmarch/skills --skill walkthrough-video
 ```
 
-Skill names: `guided-tour`, `case-film`, `device-frames`, `ui-demo`, `walkthrough-video`, `ui-micro-interaction`.
+Skill names: `guided-tour`, `product-film`, `device-frames`, `ui-demo`, `walkthrough-video`, `ui-micro-interaction`.
 
 Add `-g` to install for all your projects instead of only the current one. Update later with `npx skills update`.
 
@@ -32,10 +34,10 @@ Every skill works best when the app runs locally (Claude finds the dev server) o
 Add a first-visit guided tour to this app: 4–6 steps over the controls a new user needs, matched to our brand, with a "Take the tour" entry in Settings to replay it.
 ```
 
-### Case film
+### Product film
 
 ```text
-Make a case film for this project: a 25–30 s silent hero video from the live app at http://localhost:3000, dark theme. Show the main flow: <search → pick → save>. Deliver reel.mp4 and a poster.
+Make a product film for this project: a 25–30 s silent hero video from the live app at http://localhost:3000, dark theme. Show the main flow: <search → pick → save>. Deliver reel.mp4 and a poster.
 ```
 
 ### Device frames
@@ -76,11 +78,11 @@ Adds a first-visit guided tour (spotlight + coachmark card) to a web app, with a
 
 ![Guided tour](guided-tour/cover.webp)
 
-### [Case film](case-film/)
+### [Product film](product-film/)
 
 Makes a short, silent 16:9 product film from a live web app for a case study's hero media, delivering `reel.mp4` and a poster.
 
-![Case film](case-film/cover.png)
+![Product film](product-film/cover.png)
 
 ### [Device frames](device-frames/)
 

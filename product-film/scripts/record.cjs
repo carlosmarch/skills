@@ -1,4 +1,4 @@
-// case-film recorder: plays one take of a web app and saves high-density screenshots with a timeline.
+// product-film recorder: plays one take of a web app and saves high-density screenshots with a timeline.
 // the page clock runs K times slower (performance.now, Date.now, rAF, timers and CSS animations), so a
 // slow screenshot loop still yields 60–110 frames per second of app time.
 //
@@ -24,7 +24,7 @@ const INIT=([K,storage,watch,silent])=>{
     window.setTimeout=(f,d,...a)=>st(f,(d||0)*K,...a);window.setInterval=(f,d,...a)=>si(f,(d||0)*K,...a)}
   if(silent){ // headless chromium can't play most stream codecs: keep the app's media logic, play silence
     const d=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');
-    Object.defineProperty(HTMLMediaElement.prototype,'src',{get(){return this.__s||d.get.call(this)},set(v){L('src',v);this.__s=v;this.loop=true;d.set.call(this,v?'/__case_film_silence.wav':v)}})}
+    Object.defineProperty(HTMLMediaElement.prototype,'src',{get(){return this.__s||d.get.call(this)},set(v){L('src',v);this.__s=v;this.loop=true;d.set.call(this,v?'/__product_film_silence.wav':v)}})}
   // log text changes of chosen elements, e.g. a station or song name, to time captions later
   const hook=()=>{for(const sel of watch||[]){const n=document.querySelector(sel);if(!n||n.__w)continue;n.__w=1;let last='';
     new MutationObserver(()=>{const t=n.textContent;if(t!==last){last=t;L('text:'+sel,t)}}).observe(n,{childList:true,subtree:true,characterData:true})}};
@@ -38,7 +38,7 @@ const silenceWav=()=>{const sr=8000,n=sr*60,b=Buffer.alloc(44+n*2);b.write('RIFF
   const name=TAKE.name,dir=`${OUT}/${name}`;fs.rmSync(dir,{recursive:true,force:true});fs.mkdirSync(dir,{recursive:true});
   const ctx=await b.newContext({viewport:VP,deviceScaleFactor:DSF,colorScheme:TAKE.colorScheme||'dark',...(TAKE.context||{})});
   await ctx.addInitScript(INIT,[K,TAKE.storage,TAKE.watchText,TAKE.silentMedia!==false]);
-  await ctx.route('**/__case_film_silence.wav',r=>r.fulfill({status:200,contentType:'audio/wav',body:silenceWav()}));
+  await ctx.route('**/__product_film_silence.wav',r=>r.fulfill({status:200,contentType:'audio/wav',body:silenceWav()}));
   // hold slow requests so a loader stays on screen long enough to film
   for(const h of TAKE.hold||[])await ctx.route(h.match,async r=>{await sleep(h.ms*K);try{await r.continue()}catch(e){}});
   // recording-only edits to the page, e.g. a hook to the app's own zoom (never commit these to the app)
