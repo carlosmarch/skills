@@ -1,4 +1,4 @@
-# case-film compositor: cuts screenshot takes from record.js into a film, frame by frame, and pipes them to ffmpeg.
+# product-film compositor: cuts screenshot takes from record.js into a film, frame by frame, and pipes them to ffmpeg.
 # usage: python3 compose.py film.json out.mp4        render the film (silent h264, CRF 14 master)
 #        python3 compose.py film.json out.png 4.2    render one frame at 4.2 s, to check framing
 # also writes out.mp4.json: the shots with their start times ('at').

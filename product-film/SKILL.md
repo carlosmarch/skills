@@ -1,5 +1,5 @@
 ---
-name: case-film
+name: product-film
 description: >-
   Make a short, silent, 16:9 product film from a live web app for a case study's hero media (heroVideo):
   record the real interface frame by frame, cut it into whole-UI shots and isolated close-ups with quick
@@ -8,9 +8,9 @@ description: >-
   "make a video like the Welle one" for another project.
 ---
 
-# Case film
+# Product film
 
-![Case film](cover.png)
+![Product film](cover.png)
 
 A 25–30 second film of the real product, made for the top of a case page. It plays muted on a loop, so it carries no sound and its first and last frames sit on the same background. The Welle hero (`/playground/welle`, `public/img/projects/welle/reel.mp4`) is the reference; its recording and cut are in `examples/`.
 
@@ -58,7 +58,7 @@ The helper `h` has `page`, `wait(ms)` (app time), `mark(name)`, `rect(selector, 
 Rehearse fast, then record:
 
 ```bash
-S=.claude/skills/case-film/scripts
+S=.claude/skills/product-film/scripts
 node $S/record.cjs take.cjs <scratch>/raw --preview     # K=1, a frame every 0.5 s: does every step land?
 python3 $S/sheet.py take <scratch>/raw/<name>.json <scratch>/prev.png mark:offset …
 node $S/record.cjs take.cjs <scratch>/raw                # K=24, 3×: run in the background, ~0.5–1 min per app second

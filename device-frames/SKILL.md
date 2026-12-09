@@ -94,7 +94,7 @@ node scripts/video.cjs frame.json recording.mp4 out.webm                  # tran
 
 The recording is fitted to the screen (`cover` by default, cropping reported), clipped with the same screen
 mask as the frame, and the hardware, island and camera are laid above it. Frame rate and audio are kept. To
-record the project itself, use Playwright's `recordVideo` at the device viewport, or the `case-film` skill's
+record the project itself, use Playwright's `recordVideo` at the device viewport, or the `product-film` skill's
 recorder for smooth, high-density motion. `video.cjs` probes the encoded file and fails if an alpha
 channel was requested and is missing.
 
