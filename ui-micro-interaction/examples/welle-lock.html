@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Lock · Welle micro-interaction</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="welle.css">
+<style>
+.pbtn{width:64px;height:64px;border-radius:50%;background:#f2f1ed;display:grid;place-items:center;position:relative;flex:none}
+.pbtn svg{width:26px;height:26px;fill:none;stroke:#1d1d1b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.pbtn.main{width:80px;height:80px;background:#1d1d1b}.pbtn.main svg{fill:#fff;stroke:none;width:30px;height:30px}
+</style>
+</head>
+<body>
+<div id="stage" class="st-aqua">
+  <div id="camera">
+    <div class="piece" style="left:360px; top:180px; width:880px; padding:20px 48px 30px">
+      <div style="width:56px;height:6px;border-radius:3px;background:#cfcdc7;margin:0 auto" id="grip"></div>
+      <div style="display:flex; align-items:center; justify-content:center; gap:26px; margin-top:26px; position:relative">
+        <span class="pbtn"><svg viewBox="0 0 24 24"><path d="M6 5v14" /><path d="M19 5.5v13L9.5 12z" fill="#1d1d1b" stroke="none"/></svg></span>
+        <span class="pbtn main"><svg viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></span>
+        <span class="pbtn"><svg viewBox="0 0 24 24"><path d="M18 5v14"/><path d="M5 5.5v13l9.5-6.5z" fill="#1d1d1b" stroke="none"/></svg></span>
+        <div style="position:absolute; right:0; top:0; display:grid; justify-items:center; gap:6px">
+          <span class="pbtn" id="lock"><span id="lockbg" style="position:absolute;inset:0;border-radius:50%;background:#ef5a1f;opacity:0"></span>
+            <svg viewBox="0 0 24 24" style="position:relative" id="lockic"><rect x="5" y="11" width="14" height="9" rx="2"/><path id="shackle" d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+            <span id="badge" style="position:absolute;right:-6px;top:-6px;width:28px;height:28px;border-radius:50%;background:#1d1d1b;box-shadow:0 0 0 3px #fff;display:grid;place-items:center;opacity:0"><svg viewBox="0 0 24 24" style="width:12px;height:12px;fill:#fff;stroke:none;margin-left:2px"><path d="M7 4.5v15l12.5-7.5z"/></svg></span></span>
+          <span id="tunecap" style="font-size:18px;font-weight:500;opacity:0">Tune</span>
+        </div>
+      </div>
+      <div class="row" style="margin-top:22px">
+        <span class="led"></span>
+        <div style="flex-grow:1; min-width:0; position:relative"><div class="name">Jazz Radio</div>
+          <div class="meta" id="meta1">Auvergne-Rhône-Alpes · France · MP3 128 kbps</div>
+          <div class="meta" id="meta2" style="position:absolute; left:0; bottom:0; opacity:0">Needle on <span id="nd" style="color:#1d1d1b;font-weight:500"></span></div></div>
+      </div>
+      <div style="position:relative">
+        <div class="scale" id="scale" style="height:160px; margin-top:6px"></div>
+        <svg id="pad" viewBox="0 0 20 22" style="position:absolute; left:50%; width:24px; height:26px; margin-left:-12px; opacity:0"><path d="M5.5 10V7a4.5 4.5 0 0 1 9 0v3" fill="none" stroke="#ef5a1f" stroke-width="2.4"/><rect x="2" y="9.5" width="16" height="12" rx="2.5" fill="#ef5a1f"/></svg>
+      </div>
+    </div>
+    <div id="overlay" style="position:absolute;inset:0"></div>
+  </div>
+</div>
+<script src="welle.js"></script>
+<script>
+$('overlay').innerHTML = CURSOR;
+const sc = makeScale($('scale'), { pitch: 30, needle: 104 });
+$('pad').style.top = (160 - 14 - 104 - 34 + 6) + 'px';
+const STEPS = 6, DIST = STEPS * sc.pitch;
+const L = centerOf($('lock'), 4, 6), g = centerOf($('scale'), 80, 0), focus = centerOf($('scale'), 0, -60);
+const start = { x: 1180, y: 990 };
+const path = [{ t: 0, ...start }, { t: 300, ...start }, { t: 1100, ...L }, { t: 1700, ...L }, { t: 2400, ...g }, { t: 2650, ...g },
+  { t: 4250, x: g.x - DIST, y: g.y, drag: true }, { t: 5900, x: g.x - DIST, y: g.y }, { t: 6900, ...start }];
+const CLICKS = [{ t: 1350 }, { t: 2500, hold: 1850 }];
+const DURATION = 8400; window.DURATION = DURATION;
+window.seek = (ms) => {
+  drawCursor(cursorAt(path, ms), ms, CLICKS);
+  const reset = ease(seg(ms, 7250, 650));
+  const lk = seg(ms, 1360, 160) * (1 - reset);
+  $('lockbg').style.opacity = lk; $('lockic').style.stroke = lk > .5 ? '#fff' : '#1d1d1b';
+  $('shackle').setAttribute('d', lk > .5 ? 'M8 11V8a4 4 0 0 1 8 0v3' : 'M8 11V8a4 4 0 0 1 7.5-2');
+  $('grip').style.background = lk > .5 ? '#ef5a1f' : '#cfcdc7';
+  const p = backOut(seg(ms, 1400, 380)) * (1 - reset);
+  $('pad').style.opacity = Math.min(1, seg(ms, 1400, 120)) * (1 - reset); $('pad').style.transform = `translateY(${12 * (1 - p)}px) scale(${.6 + .4 * p})`;
+  const o = DIST * ease(seg(ms, 2650, 1600)) * (1 - reset);
+  const hold = ease(seg(ms, 2500, 200)) * (1 - ease(seg(ms, 4400, 250)));
+  sc.draw(o, hold);
+  // locked: the needle browses, the name keeps playing; once the needle is elsewhere, Lock offers Tune
+  const k = Math.min(STEPS, Math.max(0, sc.tuned(o))), away = k > 0 ? 1 : 0;
+  $('nd').textContent = STATIONS[k][0];
+  const a = away * (1 - reset);
+  $('meta1').style.opacity = 1 - a; $('meta2').style.opacity = a;
+  $('badge').style.opacity = a; $('badge').style.transform = `scale(${a ? .7 + .3 * backOut(seg(ms, 2900, 300)) : .7})`;
+  $('tunecap').style.opacity = a; $('tunecap').style.color = '#1d1d1b';
+  const z = ease(seg(ms, 2600, 900)) * (1 - ease(seg(ms, 4800, 1100)));
+  $('camera').style.transformOrigin = `${focus.x}px ${focus.y}px`; $('camera').style.transform = `scale(${1 + .05 * z})`;
+};
+[2500, 4500, 0].forEach(seek); play();   // warm every layer up so the first frame matches the last
+</script>
+</body>
+</html>

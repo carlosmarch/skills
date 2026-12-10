@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Tune · Welle micro-interaction</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="welle.css">
+</head>
+<body>
+<div id="stage" class="st-peach">
+  <div id="camera">
+    <div class="piece" style="left:360px; top:262px; width:880px; padding:44px 48px 30px">
+      <div class="row">
+        <span class="led"></span>
+        <div style="flex-grow:1; min-width:0"><div class="name" id="name">Jazz Radio</div><div class="meta" id="meta"></div></div>
+        <span class="save"><span class="ring"></span><svg viewBox="0 0 24 24" stroke="#7c7a74"><path d="M12 7v10M7 12h10"/></svg></span>
+        <span class="qplay"><svg viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></span>
+      </div>
+      <div class="scale" id="scale" style="height:150px; margin-top:26px"></div>
+    </div>
+    <div id="overlay" style="position:absolute;inset:0"></div>
+  </div>
+</div>
+<script src="welle.js"></script>
+<script>
+$('overlay').innerHTML = CURSOR;
+const sc = makeScale($('scale'), { pitch: 30 });
+const STEPS = 6, DIST = STEPS * sc.pitch;              // tune six stations east, to Radio Swiss Jazz
+const g = centerOf($('scale'), 70, -10);
+const start = { x: 1180, y: 990 };
+const path = [
+  { t: 0, ...start }, { t: 300, ...start },
+  { t: 1150, ...g }, { t: 1500, ...g },
+  { t: 3100, x: g.x - DIST, y: g.y, drag: true },
+  { t: 4700, x: g.x - DIST, y: g.y },
+  { t: 5700, ...start },
+];
+const CLICKS = [{ t: 1300, hold: 1950 }];
+const focus = centerOf($('scale'));
+const DURATION = 7200; window.DURATION = DURATION;
+window.seek = (ms) => {
+  const c = cursorAt(path, ms); drawCursor(c, ms, CLICKS);
+  const o = DIST * ease(seg(ms, 1500, 1600)) * (1 - ease(seg(ms, 6050, 750)));
+  const hold = ease(seg(ms, 1300, 200)) * (1 - ease(seg(ms, 3250, 250)));
+  sc.draw(o, hold);
+  const k = Math.min(STEPS, Math.max(0, sc.tuned(o)));
+  $('name').textContent = STATIONS[k][0]; $('meta').textContent = STATIONS[k][1];
+  // between stations the readout dims a little, as the app does while the needle is off a bar
+  const off = Math.abs(o / sc.pitch - Math.round(o / sc.pitch));
+  const z = ease(seg(ms, 1400, 900)) * (1 - ease(seg(ms, 3600, 1100)));
+  $('camera').style.transformOrigin = `${focus.x}px ${focus.y}px`; $('camera').style.transform = `scale(${1 + .06 * z})`;
+  $('name').style.opacity = $('meta').style.opacity = (1 - off * 1.1).toFixed(3);
+};
+[2500, 4500, 0].forEach(seek); play();   // warm every layer up so the first frame matches the last
+</script>
+</body>
+</html>

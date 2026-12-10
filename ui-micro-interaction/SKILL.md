@@ -2,8 +2,8 @@
 name: ui-micro-interaction
 description: >-
   Make short, silent, loopable clips of a single UI interaction (a cursor hovers a chart, opens a menu,
-  picks an option, types into a field, a state resolves) shown in an app window on a gradient stage, and
-  export them as MP4 and GIF. The UI is rebuilt in one HTML scene driven by a deterministic timeline and
+  picks an option, types into a field, a state resolves), shown as one isolated piece of the UI on a
+  quiet stage designed for each product, and export them as MP4 and GIF. The UI is rebuilt in one HTML scene driven by a deterministic timeline and
   rendered frame by frame. Use when asked for a micro-interaction, a feature GIF, a changelog or launch
   clip, "a little video of the cursor doing X", or a demo of one pattern or component.
 ---
@@ -24,6 +24,10 @@ end to end:
   pick "this project", and the card collapses to a resolved row. Light UI, 7 s.
 - `gawatch-mark-change.html`: GA Watch's "Visits over time" chart. Scrub to a spike, click it, type a
   label, and click Add. A flag drops in. Dark UI, 8.6 s.
+- `welle-*.html` (with `welle.css` and `welle.js`): one set in the isolated-piece taste, four pieces of
+  a minimal web radio on pastel stages: drag the tuning scale, save a station, long-press for the menu
+  and share, lock and browse. It shows how a set shares one stylesheet and helper script; its colours
+  and sizes are Welle's and belong to it alone.
 
 ## What makes it work
 
@@ -45,19 +49,45 @@ end to end:
 
 ## The stage
 
-- **Canvas** is 1600×900, a full-bleed gradient in one hue family. Take it from the product's accent
-  (indigo to violet for a neutral UI, violet to magenta for GA Watch's accent gradient), plus one or two
-  soft radial highlights.
-- **Window** is about 62% of the canvas width, centred slightly above the middle, with radius 14, a
-  hairline ring (`0 0 0 1px rgba(255,255,255,.12)`) and a deep soft shadow. Give it a minimal title bar
-  with three dots and a short label.
-- **Scale up the UI.** Lay the content out at the product's real px, then `transform: scale(1.3–1.5)`
-  on a fixed-size inner box. The product's 12–13 px text must read in a 1000 px GIF.
-- **Caption** is one line under the window: **Feature name** · product name, white at 78%.
-- **Cursor** is a white SVG arrow with a black 1.6 px stroke and a soft drop shadow, about 30×40.
-  Press = scale 0.88 for 140 ms, plus a fading ripple at the tip.
-- **Camera:** an optional push-in of 1.06–1.07× toward the focus area during the key moment, eased back
-  before the cursor leaves. Put the cursor inside the camera layer so their coordinates agree.
+The taste is an **isolated piece**: one bit of the product's UI floating alone on a quiet stage, with
+nothing around it that the gesture doesn't need. It's the look of Lattice's AI feature shots. No app
+window, no title bar, no caption, and no words except the UI's own; the page around the clip says what
+it is. Hold to the taste and design every request anew from the product in front of you. The examples
+show one way to do it, not a template: don't reuse their colours, sizes or layouts.
+
+What stays the same from clip to clip:
+
+- **One piece, whole and centred, with air on every side.** Nothing bleeds off the frame. The piece
+  takes roughly half the canvas: smaller for a single button, larger for a panel.
+- **Simplified down to the verb.** Keep only what the action touches, plus one signature element of
+  the product so it's recognisable at a glance. Drop headers, nav, lists and settings. Add a second
+  layer only when the verb opens one (a menu, a popover, a toast), overlapping the piece without
+  covering what it acts on.
+- **A stage that recedes.** A soft full-bleed gradient, lighter and less saturated than the UI, with
+  a gentle highlight. The product's accent stays in the UI and never colours the stage.
+- **The piece lifts off it.** The product's own surface, corner radius and type, written about 1.5×
+  its real px so small text still reads in a 1000 px GIF. Give it one deep, soft shadow tinted by the
+  stage, and optionally a thin translucent rim.
+- **A calm cursor.** A white arrow with a dark stroke and a soft shadow. A press scales it down
+  briefly, with a fading ripple at the tip in the product's accent. A long press keeps it down.
+- **An optional push-in** of about 5% toward the moment that matters, eased back before the cursor
+  leaves. Keep the cursor inside the camera layer so their coordinates agree.
+
+What changes with every request, decided from the product and the verb:
+
+- **The stage palette.** Take it from the product's world: its brand's secondary colours, the mood of
+  its marketing site, light or dark. In a set, give each clip its own variation so the set reads as a
+  family, not as copies.
+- **The piece and its framing.** A card, a toolbar, one control, a chart, a menu over the row it opens
+  from. Pick the smallest piece that tells the verb, and its proportions, scale and position on the
+  canvas.
+- **The surfaces.** Match the product's own: its radius, border, shadow and density, dark or light,
+  rather than a house look.
+- **Motion and pacing.** Match the product's feel: snappy for a tool, softer for something calm.
+
+**Window mode** is for when the user asks for the app in context: the window is ~62% of the canvas,
+radius 14, a hairline ring, a minimal title bar with three dots, the UI scaled 1.3–1.5× inside, and a
+one-line caption under it (**Feature name** · product). The two older examples use window mode.
 
 ## Workflow
 
@@ -84,7 +114,8 @@ Keep a task list: brief, scene, check frames, render, deliver.
    let it wrap); the readout matches the hovered day; nothing moves that shouldn't.
 5. **Render and encode.**
    `python3 scripts/render.py scene.html frames 60`, then `bash scripts/encode.sh frames out/name`.
-   Set `CHROME=/usr/bin/google-chrome` if Playwright's own Chromium isn't installed.
+   The scripts use Python Playwright (`pip install playwright`). If its own Chromium isn't installed,
+   point `CHROME` at any Chromium or Chrome binary instead of downloading one.
 6. **Deliver** the MP4, the GIF and the scene HTML (so copy and timing can be changed), with one line
    on what the clip shows. Offer one sibling clip from the same product.
 
@@ -106,6 +137,12 @@ Keep a task list: brief, scene, check frames, render, deliver.
 Keep the cursor still while it types. If it drifts through a chart, the hover readout flickers.
 
 ## Pitfalls seen so far
+
+- **Isolated pieces still need a product to recognise.** Keep one signature element in every clip
+  (in the Welle set, the orange needle and the status light), even when the verb is elsewhere.
+- **The first frame can differ from the last by a few anti-aliased pixels** when a property ends at a
+  float hair from its start value (`scale(1.0000000000000002)`). Invisible in the loop; clamp the
+  value if the loop check must pass exactly.
 
 - **Clip-path reveals cut off children that overhang**, such as a flag sitting at `top:-8px`. Inset
   the clip with negative margins (`inset(-24px -24px X% -24px)`).
