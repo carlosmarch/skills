@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Save · Welle micro-interaction</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="welle.css">
+<style>.burst{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:#ef5a1f;opacity:0}</style>
+</head>
+<body>
+<div id="stage" class="st-lemon">
+  <div id="camera">
+    <div class="piece" style="left:420px; top:330px; width:760px; padding:40px 44px">
+      <div class="row">
+        <span class="led"></span>
+        <div style="flex-grow:1; min-width:0"><div class="name">Jazz Radio</div><div class="meta">Auvergne-Rhône-Alpes · France</div></div>
+        <span class="save" id="save"><span class="ring" id="ring"></span><span class="disc" id="disc"></span>
+          <svg viewBox="0 0 24 24" stroke="#7c7a74" id="plus"><path d="M12 7v10M7 12h10"/></svg>
+          <svg viewBox="0 0 24 24" stroke="#fff" id="check"><path d="M6.5 12.5l3.8 3.8 7.4-8.3" stroke-dasharray="20" id="checkp"/></svg></span>
+        <span class="qplay"><svg viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></span>
+      </div>
+    </div>
+    <div class="toast" id="toast" style="left:0; top:560px">Added to My stations</div>
+    <div id="bursts"></div>
+    <div id="overlay" style="position:absolute;inset:0"></div>
+  </div>
+</div>
+<script src="welle.js"></script>
+<script>
+$('overlay').innerHTML = CURSOR;
+const B = centerOf($('save'));
+const N = 10; for (let i = 0; i < N; i++) { const d = document.createElement('span'); d.className = 'burst'; $('bursts').appendChild(d); }
+const toastW = $('toast').getBoundingClientRect().width / S; $('toast').style.left = (800 - toastW / 2) + 'px';
+const start = { x: 1180, y: 990 };
+const path = [{ t: 0, ...start }, { t: 300, ...start }, { t: 1150, x: B.x + 4, y: B.y + 6 }, { t: 3700, x: B.x + 4, y: B.y + 6 }, { t: 4700, ...start }];
+const CLICKS = [{ t: 1450 }];
+const DURATION = 6200; window.DURATION = DURATION;
+window.seek = (ms) => {
+  drawCursor(cursorAt(path, ms), ms, CLICKS);
+  const on = seg(ms, 1460, 180) * (1 - seg(ms, 5300, 400));
+  const pop = backOut(seg(ms, 1460, 380));
+  $('disc').style.opacity = on; $('disc').style.transform = `scale(${on < 1 && ms < 3000 ? .6 + .4 * pop : 1})`;
+  $('ring').style.opacity = 1 - on; $('plus').style.opacity = 1 - on;
+  $('plus').style.transform = `rotate(${90 * on}deg)`;
+  $('check').style.opacity = on; $('checkp').style.strokeDashoffset = 20 * (1 - easeOut(seg(ms, 1560, 260)));
+  $('save').style.transform = `scale(${1 + .12 * Math.sin(seg(ms, 1460, 300) * Math.PI)})`;
+  // the orange burst flies out of the button and is gone
+  const b = seg(ms, 1460, 650);
+  [...$('bursts').children].forEach((d, i) => { const a = i / N * Math.PI * 2 + .3, r = 30 + 70 * easeOut(b);
+    d.style.left = (B.x + Math.cos(a) * r) + 'px'; d.style.top = (B.y + Math.sin(a) * r) + 'px';
+    d.style.opacity = b > 0 && b < 1 ? (1 - b) : 0; d.style.transform = `scale(${1 - .6 * b})`; });
+  const t = easeOut(seg(ms, 1650, 220)) * (1 - seg(ms, 4900, 220));
+  $('toast').style.opacity = t; $('toast').style.transform = `translateY(${10 * (1 - t)}px)`;
+};
+[2500, 4500, 0].forEach(seek); play();   // warm every layer up so the first frame matches the last
+</script>
+</body>
+</html>

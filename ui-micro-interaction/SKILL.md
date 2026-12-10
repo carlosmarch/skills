@@ -24,6 +24,8 @@ end to end:
   pick "this project", and the card collapses to a resolved row. Light UI, 7 s.
 - `gawatch-mark-change.html`: GA Watch's "Visits over time" chart. Scrub to a spike, click it, type a
   label, and click Add. A flag drops in. Dark UI, 8.6 s.
+- `welle-*.html` (with `welle.css` and `welle.js`): four isolated pieces of Welle's radio, one tint
+  each: drag the tuning scale, save a station, long-press for the menu and share, lock and browse.
 
 ## What makes it work
 
@@ -45,19 +47,35 @@ end to end:
 
 ## The stage
 
-- **Canvas** is 1600×900, a full-bleed gradient in one hue family. Take it from the product's accent
-  (indigo to violet for a neutral UI, violet to magenta for GA Watch's accent gradient), plus one or two
-  soft radial highlights.
-- **Window** is about 62% of the canvas width, centred slightly above the middle, with radius 14, a
-  hairline ring (`0 0 0 1px rgba(255,255,255,.12)`) and a deep soft shadow. Give it a minimal title bar
-  with three dots and a short label.
-- **Scale up the UI.** Lay the content out at the product's real px, then `transform: scale(1.3–1.5)`
-  on a fixed-size inner box. The product's 12–13 px text must read in a 1000 px GIF.
-- **Caption** is one line under the window: **Feature name** · product name, white at 78%.
+The default is an **isolated piece**: one bit of the product's UI (a card, a player, a menu over the
+card it opens from) floating alone on a soft pastel stage, as in Lattice's AI feature shots. No app
+window, no title bar, no caption, no words that aren't the UI's own. The page around the clip says what
+it is.
+
+- **Canvas** is 1600×900, a full-bleed pastel gradient: two light tints (peach to pink, lemon to mint,
+  lilac to violet, aqua to mint) plus a white highlight in one corner. Give each clip of a set its own
+  tint so the set reads as a family. Keep the product's accent for the UI, never the stage.
+- **The piece** is 45–60% of the canvas width, centred, with room on every side: nothing bleeds off the
+  frame. White, radius 24–30, a frosted rim (`0 0 0 10px rgba(255,255,255,.42)`) and one deep, soft,
+  tinted shadow (`0 40px 90px -36px rgba(70,40,80,.38)`).
+- **Simplify it down to the verb.** Keep only the controls the action touches and enough around them to
+  recognise the product: drop headers, nav, lists and settings. A second layer is fine only when the
+  verb opens it (a menu, a popover, a toast); it overlaps the piece without covering what it acts on.
+- **Size the UI up**, at about 1.5× the product's px (a 26 px station name becomes ~40 px), written
+  at that size rather than scaled, so the 12–14 px meta still reads in a 1000 px GIF.
 - **Cursor** is a white SVG arrow with a black 1.6 px stroke and a soft drop shadow, about 30×40.
-  Press = scale 0.88 for 140 ms, plus a fading ripple at the tip.
-- **Camera:** an optional push-in of 1.06–1.07× toward the focus area during the key moment, eased back
+  Press = scale 0.88 for 140 ms, plus a fading ripple at the tip in the accent colour. A long press
+  keeps it down and lets the ripple grow slowly.
+- **Camera:** an optional push-in of 1.05–1.07× toward the focus area during the key moment, eased back
   before the cursor leaves. Put the cursor inside the camera layer so their coordinates agree.
+
+**Window mode** is for when the user asks for the app in context: the window is ~62% of the canvas,
+radius 14, a hairline ring, a minimal title bar with three dots, the UI scaled 1.3–1.5× inside, and a
+one-line caption under it (**Feature name** · product). The two `examples/` scenes use window mode;
+`examples/welle-*.html` use the isolated piece.
+
+A set of clips can share one stylesheet and one helper script (stage tints, the piece, the cursor,
+`seg`/`ease`/`cursorAt`) next to the scenes, as the Welle example does.
 
 ## Workflow
 
@@ -84,7 +102,8 @@ Keep a task list: brief, scene, check frames, render, deliver.
    let it wrap); the readout matches the hovered day; nothing moves that shouldn't.
 5. **Render and encode.**
    `python3 scripts/render.py scene.html frames 60`, then `bash scripts/encode.sh frames out/name`.
-   Set `CHROME=/usr/bin/google-chrome` if Playwright's own Chromium isn't installed.
+   The scripts use Python Playwright (`pip install playwright`). If its own Chromium isn't installed,
+   point `CHROME` at any Chromium or Chrome binary instead of downloading one.
 6. **Deliver** the MP4, the GIF and the scene HTML (so copy and timing can be changed), with one line
    on what the clip shows. Offer one sibling clip from the same product.
 
@@ -106,6 +125,12 @@ Keep a task list: brief, scene, check frames, render, deliver.
 Keep the cursor still while it types. If it drifts through a chart, the hover readout flickers.
 
 ## Pitfalls seen so far
+
+- **Isolated pieces still need a product to recognise.** Keep one signature element in every clip
+  (Welle's orange needle and status light), even when the verb is elsewhere.
+- **The first frame can differ from the last by a few anti-aliased pixels** when a property ends at a
+  float hair from its start value (`scale(1.0000000000000002)`). Invisible in the loop; clamp the
+  value if the loop check must pass exactly.
 
 - **Clip-path reveals cut off children that overhang**, such as a flag sitting at `top:-8px`. Inset
   the clip with negative margins (`inset(-24px -24px X% -24px)`).

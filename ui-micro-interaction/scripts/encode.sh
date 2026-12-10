@@ -14,7 +14,7 @@ ffmpeg -loglevel error -y -i "$out.mp4" -vf \
   "fps=24,scale=1000:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=128:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=4:diff_mode=rectangle" \
   "$out.gif"
 
-first=$(ls "$frames"/f*.png | head -1); last=$(ls "$frames"/f*.png | tail -1)
+frames_list=("$frames"/f*.png); first=${frames_list[0]}; last=${frames_list[-1]}
 python3 - "$first" "$last" <<'EOF'
 import sys
 from PIL import Image, ImageChops

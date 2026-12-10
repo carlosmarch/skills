@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Share · Welle micro-interaction</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="welle.css">
+<style>
+.mitem{display:flex;align-items:center;gap:18px;height:62px;padding:0 20px;border-radius:16px;font-size:22px;font-weight:500;white-space:nowrap}
+.mitem svg{width:28px;height:28px;flex:none;fill:none;stroke:#1d1d1b;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+</style>
+</head>
+<body>
+<div id="stage" class="st-lilac">
+  <div id="camera">
+    <div class="piece" style="left:360px; top:190px; width:720px; padding:40px 44px">
+      <div class="row">
+        <span class="led"></span>
+        <div style="flex-grow:1; min-width:0"><div class="name" id="nm" style="display:inline-block">Jazz Radio</div><div class="meta">Auvergne-Rhône-Alpes · France</div></div>
+        <span class="qplay"><svg viewBox="0 0 24 24"><path d="M6.5 5h4v14h-4zM13.5 5h4v14h-4z"/></svg></span>
+      </div>
+    </div>
+    <div class="pop" id="menu" style="left:516px; top:336px; width:440px; padding:22px 12px 12px; transform-origin:20% 0">
+      <div style="padding:0 20px 12px"><div style="font-size:24px;font-weight:600;letter-spacing:-.01em">Jazz Radio</div><div style="font-size:18px;color:#6f6d67;margin-top:2px">Auvergne-Rhône-Alpes · France</div></div>
+      <div class="mitem"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></svg>Add to My stations</div>
+      <div class="mitem" id="share"><svg viewBox="0 0 24 24"><path d="M12 3v12M7.5 7.5 12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>Share</div>
+      <div class="mitem"><svg viewBox="0 0 24 24"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>Rename</div>
+      <div class="mitem"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M10.6 5.1A9.8 9.8 0 0 1 12 5c5 0 8.5 4.5 9.5 7a13 13 0 0 1-2.9 4.1M6.1 6.1A13.4 13.4 0 0 0 2.5 12c1 2.5 4.5 7 9.5 7a9.6 9.6 0 0 0 4.9-1.3M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>Hide this station</div>
+    </div>
+    <div class="toast" id="toast" style="left:0; top:640px">Link copied · Jazz Radio</div>
+    <div id="overlay" style="position:absolute;inset:0"></div>
+  </div>
+</div>
+<script src="welle.js"></script>
+<script>
+$('overlay').innerHTML = CURSOR;
+const N = centerOf($('nm'), 10, 4), SH = centerOf($('share'), -90, 4), focus = centerOf($('menu'));
+const toastW = $('toast').getBoundingClientRect().width / S; $('toast').style.left = (800 - toastW / 2) + 'px';
+const start = { x: 1180, y: 990 };
+const path = [{ t: 0, ...start }, { t: 300, ...start }, { t: 1100, ...N }, { t: 2050, ...N }, { t: 2700, ...SH }, { t: 4900, ...SH }, { t: 5900, ...start }];
+const CLICKS = [{ t: 1250, hold: 650 }, { t: 3000 }];
+const DURATION = 7400; window.DURATION = DURATION;
+window.seek = (ms) => {
+  drawCursor(cursorAt(path, ms), ms, CLICKS);
+  // a long press on the name opens the station menu
+  const open = seg(ms, 1900, 170) * (1 - seg(ms, 3060, 150));
+  $('menu').style.opacity = open; $('menu').style.transform = `translateY(${8 * (1 - open)}px) scale(${.97 + .03 * backOut(seg(ms, 1900, 300))})`;
+  $('nm').style.opacity = 1 - .35 * seg(ms, 1250, 600) * (1 - seg(ms, 1950, 150));
+  $('share').style.background = `rgba(242,241,237,${win(ms, 2550, 3060, 120)})`;
+  const t = easeOut(seg(ms, 3200, 220)) * (1 - seg(ms, 5600, 220));
+  $('toast').style.opacity = t; $('toast').style.transform = `translateY(${10 * (1 - t)}px)`;
+  const z = ease(seg(ms, 1900, 700)) * (1 - ease(seg(ms, 3300, 900)));
+  $('camera').style.transformOrigin = `${focus.x}px ${focus.y}px`; $('camera').style.transform = `scale(${1 + .05 * z})`;
+};
+[2500, 4500, 0].forEach(seek); play();   // warm every layer up so the first frame matches the last
+</script>
+</body>
+</html>
