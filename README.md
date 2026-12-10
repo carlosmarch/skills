@@ -104,6 +104,6 @@ Makes a short narrated product video (about a minute, 1080p) for stakeholders: t
 
 ### [UI micro-interaction](ui-micro-interaction/)
 
-Makes short, silent, loopable clips of one UI gesture (a hover, a menu pick, typing into a field) in an app window on a gradient stage: the UI rebuilt from source, a scripted cursor, rendered frame by frame to MP4 and GIF.
+Makes short, silent, loopable clips of one UI gesture (a hover, a menu pick, typing into a field), shown as one isolated piece of the UI on a quiet stage designed for each product: the UI rebuilt from source, a scripted cursor, rendered frame by frame to MP4 and GIF.
 
 ![UI micro-interaction](ui-micro-interaction/cover.webp)

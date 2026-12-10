@@ -2,8 +2,8 @@
 name: ui-micro-interaction
 description: >-
   Make short, silent, loopable clips of a single UI interaction (a cursor hovers a chart, opens a menu,
-  picks an option, types into a field, a state resolves) shown in an app window on a gradient stage, and
-  export them as MP4 and GIF. The UI is rebuilt in one HTML scene driven by a deterministic timeline and
+  picks an option, types into a field, a state resolves), shown as one isolated piece of the UI on a
+  quiet stage designed for each product, and export them as MP4 and GIF. The UI is rebuilt in one HTML scene driven by a deterministic timeline and
   rendered frame by frame. Use when asked for a micro-interaction, a feature GIF, a changelog or launch
   clip, "a little video of the cursor doing X", or a demo of one pattern or component.
 ---
@@ -24,8 +24,10 @@ end to end:
   pick "this project", and the card collapses to a resolved row. Light UI, 7 s.
 - `gawatch-mark-change.html`: GA Watch's "Visits over time" chart. Scrub to a spike, click it, type a
   label, and click Add. A flag drops in. Dark UI, 8.6 s.
-- `welle-*.html` (with `welle.css` and `welle.js`): four isolated pieces of Welle's radio, one tint
-  each: drag the tuning scale, save a station, long-press for the menu and share, lock and browse.
+- `welle-*.html` (with `welle.css` and `welle.js`): one set in the isolated-piece taste, four pieces of
+  a minimal web radio on pastel stages: drag the tuning scale, save a station, long-press for the menu
+  and share, lock and browse. It shows how a set shares one stylesheet and helper script; its colours
+  and sizes are Welle's and belong to it alone.
 
 ## What makes it work
 
@@ -47,35 +49,45 @@ end to end:
 
 ## The stage
 
-The default is an **isolated piece**: one bit of the product's UI (a card, a player, a menu over the
-card it opens from) floating alone on a soft pastel stage, as in Lattice's AI feature shots. No app
-window, no title bar, no caption, no words that aren't the UI's own. The page around the clip says what
-it is.
+The taste is an **isolated piece**: one bit of the product's UI floating alone on a quiet stage, with
+nothing around it that the gesture doesn't need. It's the look of Lattice's AI feature shots. No app
+window, no title bar, no caption, and no words except the UI's own; the page around the clip says what
+it is. Hold to the taste and design every request anew from the product in front of you. The examples
+show one way to do it, not a template: don't reuse their colours, sizes or layouts.
 
-- **Canvas** is 1600×900, a full-bleed pastel gradient: two light tints (peach to pink, lemon to mint,
-  lilac to violet, aqua to mint) plus a white highlight in one corner. Give each clip of a set its own
-  tint so the set reads as a family. Keep the product's accent for the UI, never the stage.
-- **The piece** is 45–60% of the canvas width, centred, with room on every side: nothing bleeds off the
-  frame. White, radius 24–30, a frosted rim (`0 0 0 10px rgba(255,255,255,.42)`) and one deep, soft,
-  tinted shadow (`0 40px 90px -36px rgba(70,40,80,.38)`).
-- **Simplify it down to the verb.** Keep only the controls the action touches and enough around them to
-  recognise the product: drop headers, nav, lists and settings. A second layer is fine only when the
-  verb opens it (a menu, a popover, a toast); it overlaps the piece without covering what it acts on.
-- **Size the UI up**, at about 1.5× the product's px (a 26 px station name becomes ~40 px), written
-  at that size rather than scaled, so the 12–14 px meta still reads in a 1000 px GIF.
-- **Cursor** is a white SVG arrow with a black 1.6 px stroke and a soft drop shadow, about 30×40.
-  Press = scale 0.88 for 140 ms, plus a fading ripple at the tip in the accent colour. A long press
-  keeps it down and lets the ripple grow slowly.
-- **Camera:** an optional push-in of 1.05–1.07× toward the focus area during the key moment, eased back
-  before the cursor leaves. Put the cursor inside the camera layer so their coordinates agree.
+What stays the same from clip to clip:
+
+- **One piece, whole and centred, with air on every side.** Nothing bleeds off the frame. The piece
+  takes roughly half the canvas: smaller for a single button, larger for a panel.
+- **Simplified down to the verb.** Keep only what the action touches, plus one signature element of
+  the product so it's recognisable at a glance. Drop headers, nav, lists and settings. Add a second
+  layer only when the verb opens one (a menu, a popover, a toast), overlapping the piece without
+  covering what it acts on.
+- **A stage that recedes.** A soft full-bleed gradient, lighter and less saturated than the UI, with
+  a gentle highlight. The product's accent stays in the UI and never colours the stage.
+- **The piece lifts off it.** The product's own surface, corner radius and type, written about 1.5×
+  its real px so small text still reads in a 1000 px GIF. Give it one deep, soft shadow tinted by the
+  stage, and optionally a thin translucent rim.
+- **A calm cursor.** A white arrow with a dark stroke and a soft shadow. A press scales it down
+  briefly, with a fading ripple at the tip in the product's accent. A long press keeps it down.
+- **An optional push-in** of about 5% toward the moment that matters, eased back before the cursor
+  leaves. Keep the cursor inside the camera layer so their coordinates agree.
+
+What changes with every request, decided from the product and the verb:
+
+- **The stage palette.** Take it from the product's world: its brand's secondary colours, the mood of
+  its marketing site, light or dark. In a set, give each clip its own variation so the set reads as a
+  family, not as copies.
+- **The piece and its framing.** A card, a toolbar, one control, a chart, a menu over the row it opens
+  from. Pick the smallest piece that tells the verb, and its proportions, scale and position on the
+  canvas.
+- **The surfaces.** Match the product's own: its radius, border, shadow and density, dark or light,
+  rather than a house look.
+- **Motion and pacing.** Match the product's feel: snappy for a tool, softer for something calm.
 
 **Window mode** is for when the user asks for the app in context: the window is ~62% of the canvas,
 radius 14, a hairline ring, a minimal title bar with three dots, the UI scaled 1.3–1.5× inside, and a
-one-line caption under it (**Feature name** · product). The two `examples/` scenes use window mode;
-`examples/welle-*.html` use the isolated piece.
-
-A set of clips can share one stylesheet and one helper script (stage tints, the piece, the cursor,
-`seg`/`ease`/`cursorAt`) next to the scenes, as the Welle example does.
+one-line caption under it (**Feature name** · product). The two older examples use window mode.
 
 ## Workflow
 
@@ -127,7 +139,7 @@ Keep the cursor still while it types. If it drifts through a chart, the hover re
 ## Pitfalls seen so far
 
 - **Isolated pieces still need a product to recognise.** Keep one signature element in every clip
-  (Welle's orange needle and status light), even when the verb is elsewhere.
+  (in the Welle set, the orange needle and the status light), even when the verb is elsewhere.
 - **The first frame can differ from the last by a few anti-aliased pixels** when a property ends at a
   float hair from its start value (`scale(1.0000000000000002)`). Invisible in the loop; clamp the
   value if the loop check must pass exactly.
